@@ -1,0 +1,86 @@
+WalkMyDog
+Brief di progetto • Concept e prima definizione dell’MVP
+L’app mobile per organizzare, registrare e ricordare le passeggiate con il proprio
+cane.
+Documento di lavoro — versione iniziale
+WalkMyDog • Brief di progetto Pagina 1
+1. Visione del prodotto
+WalkMyDog è un’app mobile per i proprietari di cani. Aiuta a programmare le uscite, registrare il tragitto
+effettuato tramite GPS e conservare uno storico consultabile con distanze, durate e riepiloghi dell’attività.
+La priorità è un’esperienza quotidiana semplice: avviare una passeggiata con un solo gesto, ricevere
+un promemoria all’orario desiderato e ritrovare facilmente i percorsi già effettuati.
+2. Scelte condivise
+Aspetto Decisione
+Piattaforme Android e iOS
+Utente iniziale Un proprietario e un cane
+Evoluzione prevista Architettura predisposta per più cani in futuro
+Direzione visiva Moderna, amichevole, colori naturali e icone simpatiche
+Obiettivo App semplice da usare, con GPS, reminder e storico delle attività
+3. Funzionalità principali
+Tracking GPS delle passeggiate
+• Avvio, pausa e conclusione della registrazione.
+• Acquisizione periodica delle coordinate GPS e visualizzazione del tracciato sulla mappa.
+• Calcolo di distanza, durata e velocità media.
+• Salvataggio del riepilogo al termine della passeggiata.
+Programmazione e reminder
+• Creazione di più orari di passeggiata.
+• Scelta dei giorni della settimana e possibilità di modificare o disattivare ogni promemoria.
+• Notifica locale all’orario impostato, previa autorizzazione dell’utente.
+Storico e dettaglio percorsi
+• Elenco delle passeggiate con data, ora, distanza e durata.
+• Apertura del dettaglio con mappa del percorso e metriche.
+• Possibilità futura di aggiungere note personali.
+Statistiche
+• Numero di passeggiate e chilometri percorsi.
+• Tempo totale e distanza media per uscita.
+• Riepiloghi giornalieri, settimanali e mensili.
+WalkMyDog • Brief di progetto Pagina 2
+4. Struttura delle schermate
+Schermata Contenuti previsti
+Home Nome/foto del cane, prossima passeggiata, pulsante “Inizia passeggiata”,
+riepilogo del giorno e ultima attività.
+Passeggiata GPS Mappa, percorso in tempo reale, cronometro, distanza e controlli pausa/termina.
+Programmazione Calendario o lista degli orari, giorni ricorrenti e gestione dei reminder.
+Storico Elenco cronologico delle passeggiate e accesso ai dettagli dei percorsi.
+Statistiche Grafici e riepiloghi di distanze, durate e frequenza delle uscite.
+5. Flusso di una passeggiata
+• L’utente apre la sezione Passeggiata e avvia il tracking.
+• L’app acquisisce la posizione e registra le coordinate durante il tragitto.
+• La schermata mostra percorso, tempo trascorso e distanza stimata.
+• L’utente mette in pausa o termina la registrazione.
+• L’app presenta il riepilogo e salva l’attività nello storico.
+Nota tecnica: il tracciamento deve poter continuare quando lo schermo è spento o l’app passa in
+background. Vanno gestiti i permessi di localizzazione, le limitazioni dei sistemi operativi, il consumo
+della batteria e la qualità del segnale GPS.
+6. MVP — prima versione
+■ Dashboard principale
+■ Avvio, pausa e termine della passeggiata GPS
+■ Visualizzazione del percorso su mappa
+■ Calcolo di distanza e durata
+■ Salvataggio e consultazione dello storico
+■ Dettaglio delle singole passeggiate
+■ Programmazione di orari ricorrenti
+■ Notifiche reminder
+■ Statistiche settimanali e mensili
+■ Profilo base del cane
+7. Tecnologie da valutare
+Area Opzione iniziale Ruolo
+WalkMyDog • Brief di progetto Pagina 3
+App mobile Flutter Un unico progetto per Android e iOS.
+Mappe Google Maps o Mapbox Mappa e visualizzazione del percorso GPS.
+Backend e
+database
+Supabase Autenticazione, archiviazione e sincronizzazione.
+Promemoria Notifiche locali Reminder programmati sul dispositivo.
+Queste sono indicazioni preliminari: la scelta definitiva dipenderà dai requisiti tecnici, dai costi delle mappe e dalle esigenze di
+privacy e sincronizzazione.
+8. Prossime attività
+• Definire il nome definitivo e l’identità visiva.
+• Progettare il wireframe delle cinque schermate principali.
+• Concordare i dettagli del tracking GPS e della gestione in background.
+• Definire modello dati e flussi di salvataggio dello storico.
+• Realizzare un prototipo navigabile e validare l’esperienza.
+• Pianificare lo sviluppo dell’MVP per Android e iOS.
+Documento preparato sulla base delle decisioni e delle idee emerse finora nella conversazione. È un brief iniziale, non ancora
+una specifica tecnica esecutiva né un preventivo.
+WalkMyDog • Brief di progetto Pagina 4
