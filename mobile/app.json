@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "WalkMyDog",
+    "slug": "walkmydog",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "walkmydog",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.giancarlogerbaz.walkmydog",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "WalkMyDog ha bisogno della tua posizione per registrare il percorso della passeggiata.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "WalkMyDog ha bisogno della tua posizione in background per continuare a registrare la passeggiata mentre il telefono è in tasca.",
+        "NSMotionUsageDescription": "WalkMyDog usa i dati di movimento per ottimizzare il tracking GPS.",
+        "UIBackgroundModes": ["location"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.giancarlogerbaz.walkmydog",
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow WalkMyDog to use your location.",
+          "locationWhenInUsePermission": "Allow WalkMyDog to use your location.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "androidForegroundServiceIcon": "./assets/foreground-icon.png"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2E7D32",
+          "sounds": ["./assets/notification-sound.wav"]
+        }
+      ],
+      "expo-splash-screen"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    },
+    "owner": ""
+  }
+}
