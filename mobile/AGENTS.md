@@ -17,11 +17,12 @@ npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — re
 npx expo start              # start the dev server
 npx expo lint               # lint
 npx tsc --noEmit            # typecheck
+npm test                    # jest (unit/integration)
 npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Run lint, typecheck, and tests before declaring any task done.
 
 ## Navigation & Routing
 
@@ -59,4 +60,5 @@ Docs: https://docs.expo.dev/eas/index.md
 - `mobile/.agents/skills/expo-location-background/` — GPS tracking, foreground service, permissions, battery optimization. **Da leggere prima di toccare tracking GPS.**
 - `mobile/.agents/skills/expo-notifications/` — local notifications, scheduling, permissions, channels. **Da leggere prima di toccare reminder.**
 - `mobile/.agents/skills/osm-maps/` — OpenStreetMap rendering, react-native-open-maps, MapLibre, polyline rendering. **Da leggere prima di toccare mappe.**
+- `mobile/.agents/skills/testing/` — Jest + RNTL, mocking native modules, colocation, gate. **Da leggere prima di scrivere test.**
 - Se nessuna skill copre il task: cercare nel codice esistente o chiedere, non inventare.

@@ -1,10 +1,13 @@
 /** @type {import('tailwindcss').Config} */
+const nativewind = require('nativewind/preset');
+
 module.exports = {
   content: [
     './src/**/*.{js,jsx,ts,tsx}',
     './app/**/*.{js,jsx,ts,tsx}',
   ],
   darkMode: 'class',
+  presets: [nativewind],
   theme: {
     extend: {
       colors: {

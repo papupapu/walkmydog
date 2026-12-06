@@ -83,6 +83,7 @@ Paths relative to repo root. **Hint, not proof**: open the file before stating v
 | expo-location-background | `mobile/.agents/skills/expo-location-background/` | GPS tracking, foreground service, permissions, battery |
 | expo-notifications | `mobile/.agents/skills/expo-notifications/` | Local notifications, scheduling, channels |
 | osm-maps | `mobile/.agents/skills/osm-maps/` | OSM rendering, react-native-open-maps, MapLibre |
+| testing | `mobile/.agents/skills/testing/` | Jest + RNTL, mocking native modules, colocation, gate |
 
 ### Skill References (new in M0.5)
 | Skill | Reference | Purpose |
@@ -93,6 +94,8 @@ Paths relative to repo root. **Hint, not proof**: open the file before stating v
 | expo-location-background | `references/foreground-service.md` | Foreground service, permissions, battery, recovery |
 | expo-notifications | `references/recurring-scheduling.md` | WEEKLY trigger, ID management, channels |
 | osm-maps | `references/polyline-and-performance.md` | Polyline, fit bounds, Douglas-Peucker, MapLibre |
+| testing | `references/jest-expo-setup.md` | Jest config, preset, transform, moduleNameMapper |
+| testing | `references/mocking-native.md` | Mock riusabili per expo-sqlite, expo-location, expo-notifications |
 
 ---
 

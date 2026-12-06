@@ -17,9 +17,6 @@ export default function RootLayout() {
       >
         <Stack.Screen name="(tabs)" options={{ presentation: 'card' }} />
         <Stack.Screen name="walk/track" options={{ presentation: 'fullScreenModal' }} />
-        <Stack.Screen name="walk/detail/[id]" options={{ presentation: 'card' }} />
-        <Stack.Screen name="schedule/edit" options={{ presentation: 'pageSheet' }} />
-        <Stack.Screen name="dog/edit" options={{ presentation: 'pageSheet' }} />
       </Stack>
     </Providers>
   );

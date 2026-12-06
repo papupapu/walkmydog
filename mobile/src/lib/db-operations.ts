@@ -1,4 +1,5 @@
 import { getDatabase } from './db';
+import * as Crypto from 'expo-crypto';
 
 // Types
 export interface Walk {
@@ -43,7 +44,7 @@ export interface Reminder {
 // Walk operations
 export function saveWalk(walk: Omit<Walk, 'id' | 'createdAt'>): string {
   const db = getDatabase();
-  const id = crypto.randomUUID();
+  const id = Crypto.randomUUID();
   const now = new Date().toISOString();
   
   db.runSync(
@@ -111,6 +112,11 @@ export function getWeeklyStats(): Array<{ date: string; distanceM: number; durat
   );
 }
 
+export function getLastWalk(): Walk | null {
+  const db = getDatabase();
+  return db.getFirstSync<Walk>('SELECT * FROM walks ORDER BY started_at DESC LIMIT 1') ?? null;
+}
+
 // Dog operations
 export function getDogs(): Dog[] {
   const db = getDatabase();
@@ -159,7 +165,7 @@ export function getReminders(): Reminder[] {
 
 export function saveReminder(reminder: Omit<Reminder, 'id' | 'createdAt'> & { id?: string }): string {
   const db = getDatabase();
-  const id = reminder.id ?? crypto.randomUUID();
+  const id = reminder.id ?? Crypto.randomUUID();
   const now = new Date().toISOString();
   
   db.runSync(

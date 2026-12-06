@@ -1,10 +1,9 @@
 module.exports = function (api) {
   api.cache(true);
-  return {
+  const config = {
     presets: ['babel-preset-expo'],
-    plugins: [
-      'nativewind/babel',
-      'react-native-reanimated/plugin',
-    ],
+    plugins: [],
   };
+  console.log('[babel.config.js] Loaded config:', JSON.stringify(config, null, 2));
+  return config;
 };

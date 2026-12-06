@@ -22,7 +22,7 @@ Lo stack è **giovane e in rapida evoluzione**. Le API che ricordi sono probabil
 
 | Area | Cosa fare |
 |------|-----------|
-| **Expo / RN** | Leggi `mobile/AGENTS.md` e le skill `mobile/.agents/skills/` (expo-router, nativewind, tanstack-query, zustand, eas-build, **expo-location-background**, **expo-notifications**, **osm-maps**). Prima di toccare un'API Expo: `npx expo install <pkg>` (risolve versioni compatibili), consulta `https://docs.expo.dev/versions/v58.0.0/` o `https://docs.expo.dev/llms.txt`. |
+| **Expo / RN** | Leggi `mobile/AGENTS.md` e le skill `mobile/.agents/skills/` (expo-router, nativewind, tanstack-query, zustand, eas-build, **expo-location-background**, **expo-notifications**, **osm-maps**, **testing**). Prima di toccare un'API Expo: `npx expo install <pkg>` (risolve versioni compatibili), consulta `https://docs.expo.dev/versions/v58.0.0/` o `https://docs.expo.dev/llms.txt`. |
 | **SQLite / DB** | Usa `expo-sqlite` con API sincrone (`execSync`, `runSync`, `getAllSync`). Niente ORM pesanti per l'MVP. |
 | **Generale** | Se non sei sicuro, **cerca nel codice esistente** o **chiedi** — non inventare. |
 
@@ -82,10 +82,11 @@ Le soglie G1–G3 le verifico con comandi a inizio task se il task tocca codice.
 npx expo install <pkg>   # SEMPRE invece di npm/yarn/pnpm/bun add
 npx expo lint            # eslint (expo-config)
 npx tsc --noEmit         # typecheck
+npm test                 # jest (unit/integration)
 npx expo start           # dev bundler
 npx expo-doctor          # diagnostica dipendenze e config
 ```
-**Gate**: `npx expo lint && npx tsc --noEmit` **devono essere puliti** prima di dichiarare un task completato.
+**Gate**: `npx expo lint && npx tsc --noEmit && npm test` **devono essere puliti** prima di dichiarare un task completato.
 
 > ⚠️ Se usi bun (`bun.lock` presente), sostituisci `npx` con `bunx`.
 
@@ -139,7 +140,7 @@ Un task è **completato** solo se:
 - `PROJECT_LOG.md` — diario, roadmap, ADR, rischi
 - `CODEMAP.md` — indice spaziale del codice (entry point, export, skill ref)
 - `mobile/AGENTS.md` — Expo/Router/EAS specifico
-- `mobile/.agents/skills/` — 8 skill mobile (`expo-router`, `nativewind`, `tanstack-query`, `zustand`, `eas-build`, `expo-location-background`, `expo-notifications`, `osm-maps`)
+- `mobile/.agents/skills/` — 9 skill mobile (`expo-router`, `nativewind`, `tanstack-query`, `zustand`, `eas-build`, `expo-location-background`, `expo-notifications`, `osm-maps`, `testing`)
 - `mobile/eslint.config.js`, `tailwind.config.js` — config lint/style
 - §2-bis — protocollo invocazione skill
 - §2-ter — CODEMAP (consultazione e manutenzione)

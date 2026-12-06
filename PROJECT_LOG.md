@@ -116,3 +116,84 @@ WalkMyDog è un'app mobile per proprietari di cani per organizzare, registrare e
 3. ADR dettagliato per tracking background policy
 
 **Gate verificati:** `npx expo lint` ✅, `npx tsc --noEmit` ✅
+
+---
+
+### 2026-12-06 — Sessione M0.6 Fondamenta (Test + Fix Hook + Vertical Slice Home)
+**Versione:** 0.2.0
+**Attività verificate:**
+- Test runner: `jest-expo` + `@testing-library/react-native` + `@types/jest` via `npx expo install`
+- Config `jest.config.js` (preset-free, babel-jest diretto, `moduleNameMapper @/`, `setupFilesAfterEnv`), `jest.setup.js` (jest-native, mock expo-router, `__DEV__` global)
+- Skill **`testing`** creata in `mobile/.agents/skills/testing/` con `SKILL.md`, `references/jest-expo-setup.md`, `references/mocking-native.md`
+- Primo test smoke: `src/lib/geo.test.ts` (12 test, haversine, formatDuration, formatPace) → **PASS**
+- Fix `useWalkTracking`: hoisting `handleLocationUpdate` (useCallback), `subscription.remove()` invece di cast string, pausa/resume logica corretta, `dogId` non hardcoded
+- Polyfill crypto: `expo-crypto` per `randomUUID()` in `db-operations.ts`
+- Vertical slice Home → SQLite → TanStack Query: nuovi hook `useDog`, `useTotalStats`, `useLastWalk` in `features/dog/hooks/useDog.ts` e `features/walks/hooks/useWalks.ts`; `getLastWalk` in `db-operations.ts`; Home screen ora usa dati reali (fallback a default se vuoto)
+- Pulizia route fantasma in `_layout.tsx` (rimossi `walk/detail/[id]`, `schedule/edit`, `dog/edit`)
+- Aggiornati `AGENTS.md` (root + mobile): gate ora include `npm test`, skill `testing` in tabella
+- Aggiornato `CODEMAP.md`: skill `testing` + reference files
+
+**File toccati:**
+- `mobile/package.json` (deps: jest-expo, @testing-library/react-native, @types/jest, jest, babel-jest, @react-native/jest-preset, expo-crypto; scripts: test, test:watch, test:coverage)
+- `mobile/jest.config.js`, `mobile/jest.setup.js`, `mobile/babel.config.js`, `mobile/tsconfig.json`
+- `mobile/.agents/skills/testing/SKILL.md`, `mobile/.agents/skills/testing/references/jest-expo-setup.md`, `mobile/.agents/skills/testing/references/mocking-native.md`
+- `mobile/src/lib/geo.test.ts`
+- `mobile/src/features/tracking/hooks/useWalkTracking.ts`
+- `mobile/src/lib/db-operations.ts` (expo-crypto, getLastWalk)
+- `mobile/src/features/dog/hooks/useDog.ts`, `mobile/src/features/walks/hooks/useWalks.ts`
+- `mobile/src/app/(tabs)/index.tsx` (Home: dati reali via useQuery)
+- `mobile/src/app/_layout.tsx` (route fantasma rimosse)
+- Root: `AGENTS.md`, `mobile/AGENTS.md`, `CODEMAP.md`
+
+**Decisioni:**
+- Test runner senza preset `jest-expo` (evita bug babel-plugin in `@react-native/jest-preset`); babel-jest diretto con `BABEL_ENV=test`
+- Skill `testing` come progressive disclosure (colocation, mocking-native, gate)
+- Vertical slice end-to-end Home valida architettura DB→Query→UI prima di replicare su altre tab
+- `expo-crypto` per `randomUUID` (no polyfill globale, API nativa Expo)
+
+**Prossimi passi:**
+1. **Checkpoint UI 👁️** — `npx expo start` su Expo Go per allineare look&feel Home con dati reali
+2. M1: Profilo cane + Home (edit dog, prossima passeggiata reale da reminders)
+3. M2: Tracking GPS foreground (integrare `useWalkTracking` in `walk/track.tsx`, mappa reale OSM)
+4. ADR dettagliato per tracking background policy
+
+**Gate verificati:** `npx expo lint` ✅, `npx tsc --noEmit` ✅, `npm test` ✅ (12/12 pass)
+**Rischi aperti:** invariati
+
+---
+
+## 🚨 BLOCCANTE ATTUALE — Errore runtime su Expo Go (post-checkpoint UI)
+
+**Sintomo:** App parte su Metro (`Web Bundled 3256ms node_modules/expo-router/entry.js (1421 modules)`) ma **crasha su Expo Go** prima di mostrare la Home.
+
+**Probabile causa:** Config Metro/Babel + NativeWind v4 + reanimated. L'errore non appare nei log Metro (solo warning reanimated `useNativeDriver` fallback JS).
+
+### Config errori FIXATI in questa sessione (M0.6):
+
+| # | Problema | Fix applicato | File |
+|---|----------|---------------|------|
+| 1 | **Jest preset `jest-expo` rotto** (babel plugin `@react-native/jest-preset` invalido) | Rimosso preset; creato `babel.config.test.js` (solo `babel-preset-expo`, no plugins); `jest.config.js` usa `babel-jest` con configFile separato | `babel.config.test.js`, `jest.config.js`, `package.json` scripts |
+| 2 | **Tailwind v3 syntax in `global.css`** (`@import "tailwindcss;"` è v4) | Cambiato a `@tailwind base; @tailwind components; @tailwind utilities;` | `global.css` |
+| 3 | **NativeWind v4 richiede preset nel `tailwind.config.js`** | Aggiunto `presets: [require('nativewind/preset')]` | `tailwind.config.js` |
+| 4 | **Duplicate `react-native-reanimated/plugin`** (NativeWind v4 lo include internamente via `react-native-css-interop`) | Rimosso da `babel.config.js` (ora `plugins: []`) | `babel.config.js` |
+| 5 | **Babel cache cross-contamination** (test config leakava in dev) | Config separate: `babel.config.js` (dev/prod) + `babel.config.test.js` (test) | `babel.config.js`, `babel.config.test.js` |
+| 6 | **`crypto.randomUUID()` non disponibile in Hermes** | Aggiunto `expo-crypto`, cambiato `crypto.randomUUID()` → `Crypto.randomUUID()` | `db-operations.ts`, `package.json` |
+| 7 | **Ghost routes in `_layout.tsx`** | Rimosse `walk/detail/[id]`, `schedule/edit`, `dog/edit` | `app/_layout.tsx` |
+
+### Da investigare PRIMA prossima sessione:
+
+1. **Errore Expo Go reale** — serve log device (`adb logcat` o Xcode console) o `npx expo start --dev-client` con dev build
+2. **Reanimated warning** — `useNativeDriver` fallback JS (manca modulo nativo `RCTAnimation` → richiede dev build)
+3. **expo-sqlite WASM su web** — errore `wa-sqlite.wasm` (solo web, non blocca Expo Go)
+
+### Comandi per debug prossima sessione:
+
+```bash
+# 1. Log device (se Android connesso via USB)
+adb logcat *:S ReactNative:V ReactNativeJS:V
+
+# 2. Oppure dev build locale (richiede Xcode/Android Studio o EAS)
+npx expo run:ios   # o :android
+
+# 3. Verificare che reanimated funzioni (serve dev build per native driver)
+```

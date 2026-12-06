@@ -7,9 +7,14 @@ import { NextWalkCard } from '@/components/ui/NextWalkCard';
 import { TodaySummaryCard } from '@/components/ui/TodaySummaryCard';
 import { LastActivityCard } from '@/components/ui/LastActivityCard';
 import { StartWalkButton } from '@/components/tracking/StartWalkButton';
+import { useDog } from '@/features/dog/hooks/useDog';
+import { useTotalStats, useLastWalk } from '@/features/walks/hooks/useWalks';
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { data: dog } = useDog('default');
+  const { data: totalStats } = useTotalStats();
+  const { data: lastWalk } = useLastWalk();
 
   const handleStartWalk = () => {
     router.push('/walk/track');
@@ -22,7 +27,11 @@ export default function HomeScreen() {
   return (
     <ScrollView className="flex-1 bg-background" contentContainerStyle={styles.container}>
       {/* Dog Profile */}
-      <DogProfileCard name="Buddy" breed="Golden Retriever" age={3} />
+      <DogProfileCard
+        name={dog?.name ?? 'Buddy'}
+        breed={dog?.breed ?? 'Golden Retriever'}
+        age={dog?.age ?? 3}
+      />
 
       {/* Next Walk */}
       <NextWalkCard
@@ -36,17 +45,17 @@ export default function HomeScreen() {
 
       {/* Today Summary */}
       <TodaySummaryCard
-        walks={2}
-        distance={3.2}
-        duration={45}
+        walks={totalStats?.totalWalks ?? 0}
+        distance={totalStats ? totalStats.totalDistanceM / 1000 : 0}
+        duration={Math.round((totalStats?.totalDurationS ?? 0) / 60)}
       />
 
       {/* Last Activity */}
       <LastActivityCard
-        date={format(new Date(), 'dd MMM yyyy')}
-        distance={2.1}
-        duration={28}
-        route="Parco Centrale → Casa"
+        date={lastWalk ? format(new Date(lastWalk.startedAt), 'dd MMM yyyy') : format(new Date(), 'dd MMM yyyy')}
+        distance={lastWalk ? lastWalk.distanceM / 1000 : 0}
+        duration={lastWalk ? Math.round(lastWalk.durationS / 60) : 0}
+        route={lastWalk?.summary ?? '—'}
       />
     </ScrollView>
   );
