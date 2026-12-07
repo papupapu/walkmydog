@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface NextWalkCardProps {
@@ -13,14 +13,14 @@ export function NextWalkCard({ time, days, onPress }: NextWalkCardProps) {
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-4">
           <View className="w-12 h-12 bg-secondary-light rounded-xl items-center justify-center">
-            <Ionicons name="alarm" size={24} color="var(--color-secondary)" />
+            <Ionicons name="alarm" size={24} color="#FFC107" />
           </View>
           <View>
             <Text className="text-heading-md text-text-primary">Prossima passeggiata</Text>
             <Text className="text-display-md text-text-primary font-bold mt-1">{time}</Text>
           </View>
         </View>
-        <Ionicons name="chevron-forward" size={24} color="var(--color-text-muted)" />
+        <Ionicons name="chevron-forward" size={24} color="#737373" />
       </View>
       <View className="flex-row gap-2 mt-4 ml-12">
         {days.map((day, i) => (

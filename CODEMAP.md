@@ -11,6 +11,7 @@ Paths relative to repo root. **Hint, not proof**: open the file before stating v
 | Path | Role |
 |------|------|
 | `mobile/app.json` | Expo config (name, scheme, plugins, updates) |
+| `mobile/babel.config.js` | Babel config: `babel-preset-expo` (jsxImportSource `nativewind`) + plugin `nativewind/babel` (className → styles) |
 | `mobile/src/app/_layout.tsx` | Root layout (providers, stack, tabs) |
 | `mobile/src/app/(tabs)/_layout.tsx` | Bottom tabs navigator |
 | `mobile/src/app/(tabs)/index.tsx` | Home screen (route `/`) |
@@ -25,11 +26,11 @@ Paths relative to repo root. **Hint, not proof**: open the file before stating v
 
 | Path | Role |
 |------|------|
-| `mobile/src/components/providers.tsx` | QueryClient + persistence provider |
+| `mobile/src/components/providers.tsx` | QueryClient + persistence provider (devtools TanStack Query rimosso del tutto) |
 | `mobile/src/components/ui/` | Reusable UI components (cards, buttons, settings) |
 | `mobile/src/components/map/` | Map components (placeholder, OSM integration) |
 | `mobile/src/components/tracking/` | Tracking controls, metrics display |
-| `mobile/src/global.css` | Global CSS, Tailwind `@import`, CSS variables for design tokens |
+| `mobile/global.css` | Global CSS (Tailwind directives, design tokens) — importato in `mobile/src/app/_layout.tsx` |
 | `mobile/src/constants/theme.ts` | Legacy theme constants — **to deprecate** |
 | `mobile/src/hooks/use-color-scheme.ts` | Color scheme hook (NativeWind compatible) |
 

@@ -1,18 +1,8 @@
-import { View, Text, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ScheduleItem } from '@/components/ui/ScheduleItem';
 import { AddScheduleButton } from '@/components/ui/AddScheduleButton';
-
-const DAYS = [
-  { short: 'Lun', full: 'Lunedì' },
-  { short: 'Mar', full: 'Martedì' },
-  { short: 'Mer', full: 'Mercoledì' },
-  { short: 'Gio', full: 'Giovedì' },
-  { short: 'Ven', full: 'Venerdì' },
-  { short: 'Sab', full: 'Sabato' },
-  { short: 'Dom', full: 'Domenica' },
-];
 
 const MOCK_SCHEDULE = [
   { id: '1', time: '07:30', days: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven'], enabled: true, label: 'Passeggiata mattutina' },
@@ -45,7 +35,7 @@ export default function ScheduleScreen() {
           <ScheduleItem
             item={item}
             onPress={() => handleEditSchedule(item)}
-            onToggle={(enabled) => console.log('Toggle', item.id, enabled)}
+            onToggle={() => {}}
           />
         )}
         contentContainerStyle={styles.listContent}
@@ -53,7 +43,7 @@ export default function ScheduleScreen() {
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center py-12">
             <View className="w-20 h-20 rounded-full bg-primary-light items-center justify-center mb-4">
-              <Ionicons name="time-outline" size={32} color="var(--color-primary)" />
+              <Ionicons name="time-outline" size={32} color="#7CB330" />
             </View>
             <Text className="text-heading-md text-text-primary mb-2">Nessun promemoria</Text>
             <Text className="text-body-md text-text-muted text-center px-6 mb-6">

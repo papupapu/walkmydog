@@ -76,7 +76,7 @@ export default function StatsScreen() {
         <View className="bg-surface rounded-2xl p-4 shadow-card">
           <View className="gap-3">
             {detailStats.map((stat, i) => (
-              <View key={i} className="flex-row items-center justify-between py-2" style={{ borderBottomWidth: i < 3 ? 1 : 0, borderBottomColor: 'var(--color-border)' }}>
+              <View key={i} className="flex-row items-center justify-between py-2" style={{ borderBottomWidth: i < 3 ? 1 : 0, borderBottomColor: '#E5E5E5' }}>
                 <View className="flex-row items-center gap-3">
                   <View className="w-8 h-8 rounded-lg bg-primary-light items-center justify-center">
                     <Ionicons name={stat.icon} size={18} className="text-primary" />

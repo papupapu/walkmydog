@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { HistoryItem } from '@/components/ui/HistoryItem';
 import { format } from 'date-fns';
+import { it } from 'date-fns/locale/it';
 
 const MOCK_HISTORY = [
   { id: '1', date: new Date('2024-01-15T07:30:00'), distance: 3.2, duration: 45, route: 'Parco Centrale → Casa' },
@@ -17,7 +18,7 @@ export default function HistoryScreen() {
   const router = useRouter();
 
   const groupedHistory = MOCK_HISTORY.reduce((acc, walk) => {
-    const dateKey = format(walk.date, 'EEEE dd MMMM yyyy', { locale: require('date-fns/locale/it') });
+    const dateKey = format(walk.date, 'EEEE dd MMMM yyyy', { locale: it });
     if (!acc[dateKey]) acc[dateKey] = [];
     acc[dateKey].push(walk);
     return acc;
@@ -55,7 +56,7 @@ export default function HistoryScreen() {
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center py-12">
             <View className="w-20 h-20 rounded-full bg-primary-light items-center justify-center mb-4">
-              <Ionicons name="list-outline" size={32} color="var(--color-primary)" />
+              <Ionicons name="list-outline" size={32} color="#7CB330" />
             </View>
             <Text className="text-heading-md text-text-primary mb-2">Nessuna passeggiata</Text>
             <Text className="text-body-md text-text-muted text-center px-6">

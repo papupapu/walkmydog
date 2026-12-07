@@ -5,7 +5,7 @@ type TabBarIconColor = string | number | null | undefined | { toString(): string
 
 export default function TabLayout() {
   const safeColor = (color: TabBarIconColor): string => {
-    if (color === null || color === undefined) return 'var(--color-text-muted)';
+    if (color === null || color === undefined) return '#737373';
     if (typeof color === 'number') return String(color);
     if (typeof color === 'object' && color !== null && 'toString' in color) return color.toString();
     return color;
@@ -14,10 +14,10 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: 'var(--color-primary)',
-        tabBarInactiveTintColor: 'var(--color-text-muted)',
+        tabBarActiveTintColor: '#7CB330',
+        tabBarInactiveTintColor: '#737373',
         tabBarStyle: {
-          backgroundColor: 'var(--color-surface)',
+          backgroundColor: '#FFFFFF',
           borderTopWidth: 0,
           elevation: 8,
           shadowColor: '#000',

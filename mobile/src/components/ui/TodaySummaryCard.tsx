@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface TodaySummaryCardProps {
@@ -27,7 +27,7 @@ export function TodaySummaryCard({ walks, distance, duration }: TodaySummaryCard
       <Text className="text-heading-sm text-text-primary mb-4">Oggi</Text>
       <View className="flex-row">
         {stats.map((stat, i) => (
-          <View key={i} className="flex-1 items-center" style={{ borderRightWidth: i < 2 ? 1 : 0, borderRightColor: 'var(--color-border)' }}>
+          <View key={i} className="flex-1 items-center" style={{ borderRightWidth: i < 2 ? 1 : 0, borderRightColor: '#E5E5E5' }}>
             <View className={`w-10 h-10 rounded-xl items-center justify-center ${stat.bgClass}`}>
               <Ionicons name={stat.icon} size={22} className={stat.colorClass} />
             </View>

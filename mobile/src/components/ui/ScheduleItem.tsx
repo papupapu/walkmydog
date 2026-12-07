@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet, Switch } from 'react-native';
+import { View, Text, TouchableOpacity, Switch } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface ScheduleItemProps {
@@ -19,7 +19,7 @@ export function ScheduleItem({ item, onPress, onToggle }: ScheduleItemProps) {
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-4 flex-1">
           <View className="w-12 h-12 bg-primary-light rounded-xl items-center justify-center">
-            <Ionicons name="alarm" size={24} color="var(--color-primary)" />
+            <Ionicons name="alarm" size={24} color="#7CB330" />
           </View>
           <View>
             <Text className="text-heading-md text-text-primary">{item.label}</Text>
@@ -43,8 +43,8 @@ export function ScheduleItem({ item, onPress, onToggle }: ScheduleItemProps) {
         <Switch
           value={item.enabled}
           onValueChange={onToggle}
-          trackColor={{ false: 'var(--color-border)', true: 'var(--color-primary)' }}
-          thumbColor={item.enabled ? 'var(--color-primary)' : 'white'}
+          trackColor={{ false: '#E5E5E5', true: '#7CB330' }}
+          thumbColor={item.enabled ? '#7CB330' : 'white'}
         />
       </View>
     </TouchableOpacity>

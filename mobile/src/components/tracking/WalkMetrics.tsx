@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface WalkMetricsProps {
@@ -60,7 +60,7 @@ export function WalkMetrics({ distance, duration, pace }: WalkMetricsProps) {
     <View className="bg-surface mx-4 -mt-6 rounded-2xl p-5 shadow-card-hover z-10">
       <View className="flex-row">
         {metrics.map((metric, i) => (
-          <View key={i} className="flex-1 items-center" style={{ borderRightWidth: i < 2 ? 1 : 0, borderRightColor: 'var(--color-border)' }}>
+          <View key={i} className="flex-1 items-center" style={{ borderRightWidth: i < 2 ? 1 : 0, borderRightColor: '#E5E5E5' }}>
             <View className={`w-12 h-12 rounded-xl items-center justify-center mb-2 ${metric.bgClass}`}>
               <Ionicons name={metric.icon} size={24} className={metric.colorClass} />
             </View>

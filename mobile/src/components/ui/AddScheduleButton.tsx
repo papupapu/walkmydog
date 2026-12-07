@@ -1,4 +1,4 @@
-import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
+import { TouchableOpacity, View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface AddScheduleButtonProps {
@@ -28,7 +28,7 @@ export function AddScheduleButton({ onPress, size = 'small' }: AddScheduleButton
       onPress={onPress}
       activeOpacity={0.8}
     >
-      <Ionicons name="add" size={24} color="var(--color-primary)" />
+      <Ionicons name="add" size={24} color="#7CB330" />
     </TouchableOpacity>
   );
 }

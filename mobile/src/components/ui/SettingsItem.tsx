@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface SettingsItemProps {
@@ -18,8 +18,8 @@ export function SettingsItem({ title, subtitle, icon, trailing, onPress, destruc
       activeOpacity={onPress ? 0.7 : 1}
     >
       <View className="flex-row items-center gap-4 flex-1">
-        <View className="w-9 h-9 rounded-lg items-center justify-center" style={{ backgroundColor: destructive ? 'var(--color-error-light)' : 'var(--color-primary-light)' }}>
-          <Ionicons name={icon} size={20} color={destructive ? 'var(--color-error)' : 'var(--color-primary)'} />
+        <View className="w-9 h-9 rounded-lg items-center justify-center" style={{ backgroundColor: destructive ? '#FDEDEC' : '#F1F8E9' }}>
+          <Ionicons name={icon} size={20} color={destructive ? '#D32F2F' : '#7CB330'} />
         </View>
         <View>
           <Text className={`text-body-md ${destructive ? 'text-error' : 'text-text-primary'}`}>{title}</Text>
@@ -28,7 +28,7 @@ export function SettingsItem({ title, subtitle, icon, trailing, onPress, destruc
       </View>
       <View className="flex-row items-center gap-3">
         {trailing && <Text className="text-body-md text-text-muted">{trailing}</Text>}
-        {onPress && <Ionicons name="chevron-forward" size={20} color="var(--color-text-muted)" />}
+        {onPress && <Ionicons name="chevron-forward" size={20} color="#737373" />}
       </View>
     </TouchableOpacity>
   );

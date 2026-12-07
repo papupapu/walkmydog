@@ -1,5 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text } from 'react-native';
 import Svg, { Rect, Text as SvgText, Line, Polyline, Circle } from 'react-native-svg';
 
 interface WeeklyChartProps {
@@ -34,7 +33,7 @@ export function WeeklyChart({ data = [2.1, 3.2, 0, 2.8, 3.5, 4.1, 1.8], labels =
               y1={padding + chartHeight * (1 - ratio)}
               x2={width - padding}
               y2={padding + chartHeight * (1 - ratio)}
-              stroke="var(--color-border)"
+              stroke="#E5E5E5"
               strokeWidth={1}
               strokeDasharray="4,4"
             />
@@ -47,7 +46,7 @@ export function WeeklyChart({ data = [2.1, 3.2, 0, 2.8, 3.5, 4.1, 1.8], labels =
               x={8}
               y={padding + chartHeight * (1 - ratio) + 4}
               fontSize={10}
-              fill="var(--color-text-muted)"
+              fill="#737373"
               textAnchor="end"
             >
               {(maxValue * ratio).toFixed(1)}
@@ -60,14 +59,14 @@ export function WeeklyChart({ data = [2.1, 3.2, 0, 2.8, 3.5, 4.1, 1.8], labels =
             y={getY(0)}
             width={chartWidth}
             height={chartHeight - (getY(0) - padding)}
-            fill="var(--color-primary)"
+            fill="#7CB330"
             opacity={0.1}
           />
 
           {/* Line */}
           <Polyline
             points={points}
-            stroke="var(--color-primary)"
+            stroke="#7CB330"
             strokeWidth={3}
             fill="none"
             strokeLinecap="round"
@@ -81,8 +80,8 @@ export function WeeklyChart({ data = [2.1, 3.2, 0, 2.8, 3.5, 4.1, 1.8], labels =
               cx={getX(i)}
               cy={getY(value)}
               r={6}
-              fill="var(--color-primary)"
-              stroke="var(--color-surface)"
+              fill="#7CB330"
+              stroke="#FFFFFF"
               strokeWidth={3}
             />
           ))}
@@ -94,7 +93,7 @@ export function WeeklyChart({ data = [2.1, 3.2, 0, 2.8, 3.5, 4.1, 1.8], labels =
               x={getX(i)}
               y={height - 8}
               fontSize={11}
-              fill="var(--color-text-secondary)"
+              fill="#525252"
               textAnchor="middle"
             >
               {label}

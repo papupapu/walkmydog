@@ -1,17 +1,15 @@
+import '../../global.css';
 import { Stack } from 'expo-router';
 import { Providers } from '@/components/providers';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Providers>
       <Stack
         screenOptions={{
           headerShown: false,
           contentStyle: {
-            backgroundColor: 'var(--color-background)',
+            backgroundColor: '#F9FAF7',
           },
         }}
       >

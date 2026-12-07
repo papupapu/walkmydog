@@ -1,4 +1,4 @@
-import { View, TouchableOpacity, Text, StyleSheet, Animated } from 'react-native';
+import { View, TouchableOpacity, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 type WalkState = 'idle' | 'tracking' | 'paused';
@@ -34,7 +34,7 @@ export function WalkControls({ onStart, onPause, onEnd, state }: WalkControlsPro
         activeOpacity={0.9}
       >
         <View className="flex-row items-center gap-2 justify-center">
-          <Ionicons name="pause" size={24} color="var(--color-text-primary)" />
+          <Ionicons name="pause" size={24} color="#171717" />
           <Text className="text-heading-md text-text-primary font-bold">Pausa</Text>
         </View>
       </TouchableOpacity>
@@ -43,7 +43,7 @@ export function WalkControls({ onStart, onPause, onEnd, state }: WalkControlsPro
         onPress={onEnd}
         activeOpacity={0.9}
       >
-        <Ionicons name="stop-circle" size={28} color="var(--color-error)" />
+        <Ionicons name="stop-circle" size={28} color="#D32F2F" />
       </TouchableOpacity>
     </View>
   );
@@ -66,7 +66,7 @@ export function WalkControls({ onStart, onPause, onEnd, state }: WalkControlsPro
         activeOpacity={0.9}
       >
         <View className="flex-row items-center gap-2 justify-center">
-          <Ionicons name="stop" size={24} color="var(--color-error)" />
+          <Ionicons name="stop" size={24} color="#D32F2F" />
           <Text className="text-heading-md text-error font-bold">Termina</Text>
         </View>
       </TouchableOpacity>
