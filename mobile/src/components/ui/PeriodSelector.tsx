@@ -1,5 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useState } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 type Period = 'day' | 'week' | 'month';
 

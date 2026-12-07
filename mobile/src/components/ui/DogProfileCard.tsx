@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface DogProfileCardProps {
@@ -9,8 +9,15 @@ interface DogProfileCardProps {
   onPress?: () => void;
 }
 
-export function DogProfileCard({ name, breed, age, photoUri, onPress }: DogProfileCardProps) {
-  const Content = () => (
+interface DogProfileCardContentProps {
+  name: string;
+  breed: string;
+  age: number;
+  photoUri?: string;
+}
+
+function DogProfileCardContent({ name, breed, age, photoUri }: DogProfileCardContentProps) {
+  return (
     <View className="flex-row items-center gap-4">
       <View className="relative">
         {photoUri ? (
@@ -39,18 +46,20 @@ export function DogProfileCard({ name, breed, age, photoUri, onPress }: DogProfi
       <Ionicons name="chevron-forward" size={24} className="text-text-muted" />
     </View>
   );
+}
 
+export function DogProfileCard({ name, breed, age, photoUri, onPress }: DogProfileCardProps) {
   if (onPress) {
     return (
       <TouchableOpacity className="bg-surface rounded-2xl p-6 shadow-card" onPress={onPress} activeOpacity={0.8}>
-        <Content />
+        <DogProfileCardContent name={name} breed={breed} age={age} photoUri={photoUri} />
       </TouchableOpacity>
     );
   }
 
   return (
     <View className="bg-surface rounded-2xl p-6 shadow-card">
-      <Content />
+      <DogProfileCardContent name={name} breed={breed} age={age} photoUri={photoUri} />
     </View>
   );
 }

@@ -1,6 +1,5 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { WalkMapPlaceholder } from '@/components/map/WalkMapPlaceholder';
 import { WalkControls } from '@/components/tracking/WalkControls';
 import { WalkMetrics } from '@/components/tracking/WalkMetrics';

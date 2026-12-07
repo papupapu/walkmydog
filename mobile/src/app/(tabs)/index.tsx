@@ -1,6 +1,5 @@
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { DogProfileCard } from '@/components/ui/DogProfileCard';
 import { NextWalkCard } from '@/components/ui/NextWalkCard';

@@ -1,6 +1,5 @@
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Image } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { DogProfileCard } from '@/components/ui/DogProfileCard';
 import { SettingsSection } from '@/components/ui/SettingsSection';
 import { SettingsItem } from '@/components/ui/SettingsItem';
@@ -34,7 +33,6 @@ export default function DogScreen() {
           title="Aggiungi cane"
           subtitle="Gestisci più cani"
           icon="add-circle"
-          onPress={() => console.log('Add dog')}
         />
       </SettingsSection>
 
@@ -44,7 +42,6 @@ export default function DogScreen() {
           subtitle="Metrico (km) / Imperiale (mi)"
           icon="speedometer"
           trailing="Metrico"
-          onPress={() => console.log('Units')}
         />
         <SettingsItem
           title="Notifiche"
@@ -56,7 +53,6 @@ export default function DogScreen() {
           title="Privacy e dati"
           subtitle="Esporta o elimina i tuoi dati"
           icon="shield"
-          onPress={() => console.log('Privacy')}
         />
       </SettingsSection>
 
@@ -69,12 +65,10 @@ export default function DogScreen() {
         <SettingsItem
           title="Termini e condizioni"
           icon="document-text"
-          onPress={() => console.log('Terms')}
         />
         <SettingsItem
           title="Privacy policy"
           icon="shield-checkmark"
-          onPress={() => console.log('Privacy policy')}
         />
       </SettingsSection>
     </ScrollView>

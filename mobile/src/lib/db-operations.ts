@@ -97,7 +97,7 @@ export function getTotalStats(): { totalWalks: number; totalDistanceM: number; t
   return result ?? { totalWalks: 0, totalDistanceM: 0, totalDurationS: 0 };
 }
 
-export function getWeeklyStats(): Array<{ date: string; distanceM: number; durationS: number; count: number }> {
+export function getWeeklyStats(): { date: string; distanceM: number; durationS: number; count: number }[] {
   const db = getDatabase();
   return db.getAllSync(
     `SELECT 
