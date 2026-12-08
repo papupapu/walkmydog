@@ -1,6 +1,6 @@
 # WalkMyDog — Diario di sviluppo
 
-**Versione documento:** 0.10.0
+**Versione documento:** 0.11.0
 **Ultimo aggiornamento:** 8 dicembre 2026
 **Stato progetto:** M0 Scaffolding completato, M0.6 test/fix completati, verifica on-device (Expo Go) completata, setup NativeWind completato (plugin babel nativewind/babel + import global.css). Micro-task M1 eseguiti (DogScreen dati reali, route `/dog/edit`, NextWalkCard da reminders). NativeWind/Tailwind: scale mancanti aggiunte (success, error, tertiary, coral), classi bare e arbitrari sostituite, regole d'uso fissate nelle skill. Prossimi passi: M1.4 (image picker, richiede dev build), M2 Tracking GPS foreground. Regole operative di sviluppo formalizzate (§10 Vertical Slicing, §11 Agent Loop Guard).
 
@@ -623,3 +623,26 @@ npx expo run:ios   # o :android
 
 **Gate verificati:** `npx expo lint` ✅ (0 problemi), `npx tsc --noEmit` ✅, `npm test` ✅ (23/23 pass)
 **Rischi aperti:** test di rendering del componente SafeLayout non eseguiti (react-test-renderer@19.3.0 non installabile — limitazione già documentata nelle sessioni precedenti)
+
+---
+
+### 2026-12-08 — Sessione Guida Testing con Account Apple Gratuito (v0.11.0)
+
+**Versione:** 0.11.0
+
+**Attività verificate:**
+- Creata guida `TESTING_GUIDE_FREE_APPLE.md` (root): prerequisiti, due modalità di test (simulatore iOS vs device fisico), limiti del account gratuito (firma 7 giorni, niente TestFlight/APNs), comandi utili, tabella "cosa funziona" per simulatore e per device, permessi da concedere, estratti `app.json`/`eas.json`, test Jest, flusso di lavoro consigliato, checklist pre-commit, troubleshooting, riferimenti
+- Verificato il contenuto (strutture markdown, tabelle, code block) e la formattazione delle sezioni
+- Passi da eseguire sul Mac/iPhone (prima volta, da verificare): 1) `open -a Xcode` + aggiungi Apple ID (Settings → Accounts, "Personal Team"); 2) `xcrun devicectl list devices` (iPhone collegato via USB, "Trust this computer" accettato); 3) `cd /Users/giancarlo.gerbaz/dev/walkmydog/mobile && npx expo run:ios --device` (prima volta 5-15 min, successive ~2-3 min); rinnovo firma ogni 7 giorni con lo stesso comando; simulatore: `npx expo start --ios`
+
+**File toccati:**
+- `TESTING_GUIDE_FREE_APPLE.md` (nuovo)
+- `CODEMAP.md` (entry nuova per la guida)
+
+**Decisioni architetturali:**
+- Documentazione separata per account gratuito: il workflow gratuito copre 100% dell'MVP
+- Il passaggio a $99/anno resta obbligatorio solo per TestFlight, push APNs, firme annuali
+
+**Roadmap aggiornata:** invariata; M1.4 e M2 restano prossimi (con account gratuito si usano `npx expo run:ios --device` per le feature native)
+
+**Rischi aperti:** firma scade in 7 giorni (renovo con `npx expo run:ios --device`); niente TestFlight/APNs con account gratuito

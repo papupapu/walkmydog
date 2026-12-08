@@ -13,5 +13,6 @@ This is the top-level index (CODEMAP split triggered by G1: `mobile/src` > 40 fi
 | `AGENTS.md` | Root agent rules (this file auto-loaded) |
 | `PROJECT_LOG.md` | Session diary, roadmap, ADR, risks |
 | `ADR_TEMPLATE_WALKMYDOG.md` | ADR template for architectural decisions |
+| `TESTING_GUIDE_FREE_APPLE.md` | Guide for testing with free Apple Developer account (simulator vs physical iPhone) |
 | `.editorconfig` | 2 spaces, LF, UTF-8 |
 | `.gitignore` | Standard ignores (node_modules, dist, .env.local, etc.) |
