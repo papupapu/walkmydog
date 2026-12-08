@@ -12,7 +12,7 @@ Paths relative to `mobile/`. **Hint, not proof**: open the file before stating v
 |------|------|
 | `app.json` | Expo config (name, scheme, plugins, updates) |
 | `babel.config.js` | Babel config: `babel-preset-expo` (jsxImportSource `nativewind`) + plugin `nativewind/babel` (className → styles) |
-| `src/app/_layout.tsx` | Root layout (providers, stack, tabs) |
+| `src/app/_layout.tsx` | Root layout (providers, SafeLayout, stack, tabs) |
 | `src/app/(tabs)/_layout.tsx` | Bottom tabs navigator |
 | `src/app/(tabs)/index.tsx` | Home screen (route `/`) |
 | `src/app/(tabs)/walk.tsx` | Walk tracking screen (route `/walk`) |
@@ -53,6 +53,7 @@ Paths relative to `mobile/`. **Hint, not proof**: open the file before stating v
 | `src/components/ui/WeeklyChart.tsx` | SVG chart (react-native-svg) |
 | `src/components/ui/SettingsSection.tsx` | Settings group |
 | `src/components/ui/SettingsItem.tsx` | Settings row |
+| `src/components/ui/SafeLayout.tsx` | Safe area layout wrapper (SafeAreaView, top edge) — usato nel root layout |
 
 ### Features (domain logic)
 

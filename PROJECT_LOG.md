@@ -1,7 +1,7 @@
 # WalkMyDog — Diario di sviluppo
 
-**Versione documento:** 0.9.0
-**Ultimo aggiornamento:** 12 dicembre 2026
+**Versione documento:** 0.10.0
+**Ultimo aggiornamento:** 8 dicembre 2026
 **Stato progetto:** M0 Scaffolding completato, M0.6 test/fix completati, verifica on-device (Expo Go) completata, setup NativeWind completato (plugin babel nativewind/babel + import global.css). Micro-task M1 eseguiti (DogScreen dati reali, route `/dog/edit`, NextWalkCard da reminders). NativeWind/Tailwind: scale mancanti aggiunte (success, error, tertiary, coral), classi bare e arbitrari sostituite, regole d'uso fissate nelle skill. Prossimi passi: M1.4 (image picker, richiede dev build), M2 Tracking GPS foreground. Regole operative di sviluppo formalizzate (§10 Vertical Slicing, §11 Agent Loop Guard).
 
 ## 1. Panoramica
@@ -597,3 +597,29 @@ npx expo run:ios   # o :android
 
 **Gate verificati:** task documentale (solo `AGENTS.md` e `PROJECT_LOG.md` modificati); nessun codice toccato, gate §3 non applicabili
 **Rischi aperti:** nessuno nuovo introdotto (le regole sono documentali; eventuali violazioni si verificano per revisione dei task)
+
+---
+
+### 2026-12-08 — Sessione SafeLayout: layout safe per tutte le schermate (v0.10.0)
+
+**Versione:** 0.10.0
+**Attività verificate:**
+- Aggiunto componente `SafeLayout` (`mobile/src/components/ui/SafeLayout.tsx`): wrapper su `SafeAreaView` di `react-native-safe-area-context`, con `edges={['top']}` e `mode="padding"` (la parte superiore viene spostata sotto gli indicatori della status bar: ora, batteria, notch); props opzionali `edges` e `style`; default `flex: 1` sul container
+- Applicato in `mobile/src/app/_layout.tsx`: `<SafeLayout>` avvolge l'intero `<Stack>`, così tutte le schermate (tabs, dog, walk/track, dog/edit) hanno il top al di sotto degli indicatori
+- Verificato che `react-native-safe-area-context@5.11.1` è già una dipendenza (modulo Expo gestito, incluso in Expo Go); nessun nuovo package da installare; expo-router fornisce già il SafeAreaProvider (SafeAreaProviderCompat nei view dello Stack)
+- Gate: `npx expo lint` ✅, `npx tsc --noEmit` ✅, `npm test` ✅ (23/23 pass)
+
+**File toccati:**
+- `mobile/src/components/ui/SafeLayout.tsx` (nuovo)
+- `mobile/src/app/_layout.tsx`
+- `mobile/CODEMAP.md`
+
+**Decisioni architetturali:**
+- Il wrapper è applicato a livello di root layout (avvolge l'intero `<Stack>`) per coprire tutte le schermate con un unico punto, in linea con il vincolo Vertical Slicing (max 5–7 file per task)
+- Default del componente: solo edge top, mode padding, container `flex: 1`; i paddingTop già presenti nelle singole schermate (es. 16, py-4) restano invariati
+
+**Prossimi passi:**
+1. Verifica su dispositivo reale (Expo Go) con notch/status bar per confermare che il top di ogni schermata è sotto gli indicatori
+
+**Gate verificati:** `npx expo lint` ✅ (0 problemi), `npx tsc --noEmit` ✅, `npm test` ✅ (23/23 pass)
+**Rischi aperti:** test di rendering del componente SafeLayout non eseguiti (react-test-renderer@19.3.0 non installabile — limitazione già documentata nelle sessioni precedenti)
