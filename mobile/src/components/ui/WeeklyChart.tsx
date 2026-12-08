@@ -22,8 +22,8 @@ export function WeeklyChart({ data = [2.1, 3.2, 0, 2.8, 3.5, 4.1, 1.8], labels =
 
   return (
     <View className="px-4 mb-4">
-      <Text className="text-heading-md text-text-primary mb-4">Distanza settimanale (km)</Text>
-      <View className="bg-surface rounded-2xl p-4 shadow-card">
+      <Text className="text-heading-md text-neutral-900 mb-4">Distanza settimanale (km)</Text>
+      <View className="bg-surface-light rounded-2xl p-4 shadow-card">
         <Svg width={width} height={height}>
           {/* Grid lines */}
           {[0, 0.25, 0.5, 0.75, 1].map((ratio) => (

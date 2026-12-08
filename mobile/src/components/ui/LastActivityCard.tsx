@@ -11,25 +11,25 @@ interface LastActivityCardProps {
 
 export function LastActivityCard({ date, distance, duration, route, onPress }: LastActivityCardProps) {
   return (
-    <TouchableOpacity className="bg-surface rounded-2xl p-5 shadow-card" onPress={onPress} activeOpacity={0.8}>
+    <TouchableOpacity className="bg-surface-light rounded-2xl p-5 shadow-card" onPress={onPress} activeOpacity={0.8}>
       <View className="flex-row items-start justify-between">
         <View className="flex-1">
           <View className="flex-row items-center gap-2 mb-2">
-            <View className="w-8 h-8 rounded-lg bg-success-light items-center justify-center">
+            <View className="w-8 h-8 rounded-lg bg-success-50 items-center justify-center">
               <Ionicons name="checkmark-circle" size={18} color="#388E3C" />
             </View>
-            <Text className="text-heading-sm text-text-primary">Ultima passeggiata</Text>
-            <Text className="text-body-sm text-text-muted ml-auto">{date}</Text>
+            <Text className="text-heading-sm text-neutral-900">Ultima passeggiata</Text>
+            <Text className="text-body-sm text-neutral-500 ml-auto">{date}</Text>
           </View>
-          <Text className="text-body-md text-text-secondary mb-1">{route}</Text>
+          <Text className="text-body-md text-neutral-600 mb-1">{route}</Text>
           <View className="flex-row gap-6 mt-3">
             <View className="flex-row items-center gap-2">
               <Ionicons name="navigate" size={18} color="#737373" />
-              <Text className="text-body-md text-text-primary">{distance.toFixed(1)} km</Text>
+              <Text className="text-body-md text-neutral-900">{distance.toFixed(1)} km</Text>
             </View>
             <View className="flex-row items-center gap-2">
               <Ionicons name="time" size={18} color="#737373" />
-              <Text className="text-body-md text-text-primary">{duration} min</Text>
+              <Text className="text-body-md text-neutral-900">{duration} min</Text>
             </View>
           </View>
         </View>

@@ -51,9 +51,9 @@ Le skill sono file Markdown in `.agents/skills/<skill>/SKILL.md` + `references/`
 
 ## 2-ter. CODEMAP — Indice spaziale del codice
 
-`CODEMAP.md` (root) è il **lookup veloce** per "dove sta X": entry point, export principali, skill di riferimento. Percorsi relativi alla root del repo.
+`CODEMAP.md` (root) è l'**indice**; il lookup per-progetto è in `mobile/CODEMAP.md` (per "dove sta X": entry point, export principali, skill di riferimento). Percorsi relativi alla root del repo.
 
-**Regola**: per qualsiasi domanda "dove si tocca per…" / "dove è definito…", leggi **prima** `CODEMAP.md`. È un hint, non una prova: apri il file prima di affermare valori o che qualcosa manca.
+**Regola**: per qualsiasi domanda "dove si tocca per…" / "dove è definito…", leggi **prima** `mobile/CODEMAP.md` (e i `AGENTS.md` dei sotto-progetti). È un hint, non una prova: apri il file prima di affermare valori o che qualcosa manca.
 
 **Manutenzione**: aggiorna `CODEMAP.md` **a fine task** (incluso nel DoD §5) **solo se** hai aggiunto, rinominato o cancellato file. Non serve aggiornarlo per modifiche interne a file esistenti.
 
@@ -109,7 +109,7 @@ Un task è **completato** solo se:
 - [ ] Build/typecheck/lint verdi (comandi §3)
 - [ ] Test coprono il comportamento **cambiato** (non serve e2e broad)
 - [ ] `PROJECT_LOG.md` aggiornato (§9 del log: sessione, file toccati, decisioni, roadmap, rischi)
-- [ ] `CODEMAP.md` aggiornato se file aggiunti/rinominati/cancellati (§2-ter)
+- [ ] CODEMAP aggiornato se file aggiunti/rinominati/cancellati (§2-ter; il lookup è in `mobile/CODEMAP.md`, root è indice)
 - [ ] Growth Gates G1–G3 verificati se il task tocca codice (§2-quater)
 - [ ] Nessun `console.log` / codice commentato / TODO lasciati nel diff
 
@@ -138,13 +138,15 @@ Un task è **completato** solo se:
 
 ## 8. Riferimenti veloci
 - `PROJECT_LOG.md` — diario, roadmap, ADR, rischi
-- `CODEMAP.md` — indice spaziale del codice (entry point, export, skill ref)
+- `mobile/CODEMAP.md` — indice spaziale del codice mobile (entry point, export, skill ref)
 - `mobile/AGENTS.md` — Expo/Router/EAS specifico
 - `mobile/.agents/skills/` — 9 skill mobile (`expo-router`, `nativewind`, `tanstack-query`, `zustand`, `eas-build`, `expo-location-background`, `expo-notifications`, `osm-maps`, `testing`)
 - `mobile/eslint.config.js`, `tailwind.config.js` — config lint/style
 - §2-bis — protocollo invocazione skill
 - §2-ter — CODEMAP (consultazione e manutenzione)
 - §2-quater — Growth Gates (soglie automatiche)
+- §10 — Vertical Slicing (feature verticale per schermata)
+- §11 — Agent Loop Guard (circuit breaker per loop agenti)
 
 ---
 
@@ -156,3 +158,57 @@ A ogni fine sessione, aggiungi una sezione datata in `PROJECT_LOG.md` con:
 4. **Decisioni architetturali** (nuovi ADR, modifiche a decisioni esistenti)
 5. **Roadmap aggiornata** (milestone completate, prossime, rischi)
 6. **Rischi aperti** (bloccanti, unknown, debiti tecnici)
+
+---
+
+## 10. Vertical Slicing — Sviluppo per schermata (feature verticale)
+
+Ogni task tocca **una schermata/feature alla volta**: UI + logica + test + tipi insieme.
+
+| Regola | Dettaglio |
+|--------|-----------|
+| **Scope limitato** | Max **5–7 file** per task (route, componenti, hook, service, test, tipi). Se superi → splitti in sottotask. |
+| **Isolamento** | Nessun "rifattoraggio laterale" mentre sviluppi la feature. Technical debt → task separato. |
+| **Layout-first** | La schermata si costruisce **insieme** al layout (NativeWind/Tailwind). Niente "logica prima, UI dopo". |
+| **Verifica** | A fine task, il gate §3 deve restare verde, concentrato sui file toccati. |
+
+**Perché**: riduce contesto cognitivo, evita bachi da interazione tra feature, rende i task PR reviewabili in <10 min.
+
+---
+
+## 11. Agent Loop Guard — Circuit breaker per dubbi ricorrenti
+
+**Problema**: l'agente gira in loop su un dubbio (stesso file, stessa API, stesso pattern) → tempo perso, fix peggiorativi.
+
+### Regola operativa
+
+| Soglia | Azione |
+|--------|--------|
+| **3 tentativi** sullo **stesso dubbio** (stesso file / stessa API / stesso pattern) | **STOP immediato**. Non riprovare. |
+
+### Cosa conta come "stesso dubbio"
+- Stesso file letto/modificato 3+ volte per la stessa incertezza
+- Stessa chiamata API / stesso parametro incerto 3+ volte
+- Stesso pattern di ricerca (`grep`, `search_codebase`, `read_files`) 3+ volte
+
+### Output obbligatorio allo stop
+L'agente **deve** produrre un messaggio strutturato:
+
+```markdown
+## 🛑 Loop Guard attivato (3 tentativi)
+**Dubbio**: <cosa non è chiaro in 1 riga>
+**Tentativi**: <cosa hai provato: letture, ricerche, ipotesi>
+**Opzioni**:
+1. <opzione A con pro/contro>
+2. <opzione B con pro/contro>
+3. <opzione C con pro/contro>
+**Richiesta**: <scelta numerica o direzione alternativa>
+```
+
+### Eccezioni (reset del contatore)
+- Cambi **area** del codice (diverso modulo/feature)
+- Il dubbio era "file non nel CODEMAP" → aggiorna CODEMAP (G5) e riprovi **1 volta sola**
+- Hai **letto la skill/doc pertinente** e ora sai la risposta
+
+### Nota per l'umano
+Quando vedi il messaggio 🛑, rispondi solo con il numero dell'opzione (1/2/3) o una direzione breve. L'agente riprende subito.

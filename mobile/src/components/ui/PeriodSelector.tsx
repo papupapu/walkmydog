@@ -21,14 +21,14 @@ export function PeriodSelector({ selected = 'week', onChange }: PeriodSelectorPr
           key={period.value}
           className={`flex-1 h-10 rounded-xl items-center justify-center ${
             selected === period.value
-              ? 'bg-primary'
-              : 'bg-surface'
+              ? 'bg-primary-500'
+              : 'bg-surface-light'
           } shadow-card`}
           onPress={() => onChange?.(period.value)}
         >
           <Text
             className={`text-label-md ${
-              selected === period.value ? 'text-white' : 'text-text-secondary'
+              selected === period.value ? 'text-white' : 'text-neutral-600'
             }`}
           >
             {period.label}

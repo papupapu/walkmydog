@@ -4,40 +4,79 @@
 
 ## Quick reference
 - `className` su componenti RN (View, Text, Pressable, ScrollView, ecc.)
-- Tailwind v4 syntax + CSS variables via `@theme` in `global.css`
+- NativeWind v4 usa **Tailwind v3** sotto il cofano: le utility si generano da `tailwind.config.js`
 - `nativewind/babel` plugin + `withNativeWind` in `metro.config.js`
 - **REGOLA D'ORO:** `var(--color-...)` funziona **SOLO in `className`**, **NON** in `style={{...}}` né `StyleSheet.create()`
 
 ## Setup (già fatto in M0)
+
 ```js
 // metro.config.js
 const { withNativeWind } = require('nativewind/metro');
 module.exports = withNativeWind(config, { input: './global.css' });
 ```
+
 ```js
 // babel.config.js
-module.exports = { plugins: ['nativewind/babel', 'react-native-reanimated/plugin'] };
+module.exports = function (api) {
+  api.cache(true);
+  return {
+    presets: [['babel-preset-expo', { jsxImportSource: 'nativewind' }], 'nativewind/babel'],
+    plugins: [],
+  };
+};
 ```
+
 ```css
-/* global.css */
-@import "tailwindcss";
-@theme {
-  --color-primary: #7CB330;
-  --color-background: #F9FAF7;
-  /* ... */
-}
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) { --color-background: #121212; ... }
-}
-.light { /* light overrides */ }
+/* global.css — Tailwind v3 syntax (NativeWind v4 usa Tailwind v3 sotto il cofano) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 ```
+
+**Attenzione:** il blocco `@theme` in `global.css` è una feature Tailwind v4 e **non genera utility class**. Le utility vanno definite in `tailwind.config.js` (scale), non in `global.css`.
+
+## Scale disponibili (fonte di verità: `tailwind.config.js`)
+
+| Token | Struttura | Utility di esempio |
+|---|---|---|
+| `primary` | scala 50–950 | `bg-primary-500`, `text-primary-500` |
+| `secondary` | scala 50–950 | `bg-secondary-500`, `text-secondary-500` |
+| `neutral` | scala 50–950 | `bg-neutral-200`, `text-neutral-500` |
+| `surface` | keys `light`/`dark` | `bg-surface-light`, `bg-surface-dark` |
+| `background` | keys `light`/`dark` | `bg-background-light`, `bg-background-dark` |
+| `success` | scala 50–950 | `bg-success-50`, `text-success-600` |
+| `error` | scala 50–950 | `bg-error-50`, `text-error-600` |
+| `tertiary` | scala 50–950 | `text-tertiary-400`, `bg-tertiary-400/10` |
+| `coral` | scala 50–950 | `text-coral-400`, `bg-coral-400/10` |
+
+## Mapping semantici (classi bare → classi scale)
+
+| Classe da sostituire | Nuova classe | Valore |
+|---|---|---|
+| `bg-surface` | `bg-surface-light` | `#FFFFFF` |
+| `bg-background` | `bg-background-light` | `#F9FAF7` |
+| `bg-success-light` | `bg-success-50` | `#E8F5E9` |
+| `bg-error-light` | `bg-error-50` | `#FDEDEC` |
+| `text-success` | `text-success-600` | `#388E3C` |
+| `text-error` | `text-error-600` | `#D32F2F` |
+| `text-[#6C63FF]` | `text-tertiary-400` | `#6C63FF` |
+| `bg-[#6C63FF]/10` | `bg-tertiary-400/10` | `#6C63FF` a 10% |
+| `text-[#FF6B6B]` | `text-coral-400` | `#FF6B6B` |
+| `bg-[#FF6B6B]/10` | `bg-coral-400/10` | `#FF6B6B` a 10% |
+| `text-text-primary` | `text-neutral-900` | `#171717` |
+| `text-text-secondary` | `text-neutral-600` | `#525252` |
+| `text-text-muted` | `text-neutral-500` | `#737373` |
+| `border-border` | `border-neutral-200` | `#E5E5E5` |
+
+**Regola:** mai classi bare (senza shade) e mai colori arbitrari (`[#...]`) quando una scala esiste.
 
 ## Usage patterns
 
 ### Basic
 ```tsx
-<View className="flex-1 bg-background p-4">
-  <Text className="text-heading-md text-text-primary">Ciao</Text>
+<View className="flex-1 bg-background-light p-4">
+  <Text className="text-heading-md text-neutral-900">Ciao</Text>
 </View>
 ```
 
@@ -55,19 +94,21 @@ document.documentElement.classList.toggle('dark');
 
 ### Conditional / state-based
 ```tsx
-<View className={isActive ? 'bg-primary' : 'bg-surface'} />
+<View className={isActive ? 'bg-primary-500' : 'bg-surface-light'} />
 ```
 
 ## ⚠️ REGOLE CRITICHE (anti-allucinazione)
 
 | ❌ NON fare | ✅ Invece |
 |-------------|-----------|
-| `style={{ backgroundColor: 'var(--color-primary)' }}` | `className="bg-primary"` |
-| `StyleSheet.create({ box: { backgroundColor: 'var(--color-primary)' }})` | `className="bg-primary"` + `StyleSheet` solo per valori statici non-Tailwind |
-| `color: 'var(--color-text-primary)'` in style prop | `className="text-text-primary"` su `<Text>` |
-| `backgroundColor: 'var(--color-surface)'` in style prop | `className="bg-surface"` su `<View>` |
+| `style={{ backgroundColor: 'var(--color-primary)' }}` | `className="bg-primary-500"` |
+| `StyleSheet.create({ box: { backgroundColor: 'var(--color-primary)' }})` | `className="bg-primary-500"` + `StyleSheet` solo per valori statici non-Tailwind |
+| `color: 'var(--color-text-primary)'` in style prop | `className="text-neutral-900"` su `<Text>` |
+| `backgroundColor: 'var(--color-surface)'` in style prop | `className="bg-surface-light"` su `<View>` |
+| Classi bare senza shade: `bg-primary`, `text-primary`, `bg-surface`, `bg-background`, `bg-success`, `bg-error`, `text-success`, `text-error`, `bg-success-light`, `bg-error-light` | **Sempre** shade esplicito: `bg-primary-500`, `text-primary-500`, `bg-surface-light`, `bg-background-light`, `bg-success-50`, `bg-error-50`, `text-success-600`, `text-error-600` |
+| Colori arbitrari: `text-[#6C63FF]`, `bg-[#6C63FF]/10`, `text-[#FF6B6B]` | Token delle scale: `text-tertiary-400`, `bg-tertiary-400/10`, `text-coral-400` |
 
-**Perché:** NativeWind compila `className` → oggetti stile RN. Le CSS variables sono risolte **solo** nel plugin Babel durante la trasformazione `className`. Nello `style` prop JS passano come stringa letterale → RN non le risolve.
+**Perché:** NativeWind v4 usa Tailwind v3 sotto il cofano. Le utility si generano **solo** da `tailwind.config.js`: scale complete (50–950) o key `light`/`dark` per `surface`/`background`. Le CSS variables sono risolte **solo** nel plugin Babel durante la trasformazione `className`. Nello `style` prop JS passano come stringa letterale → RN non le risolve.
 
 ## Workaround per colori dinamici negli style
 
@@ -111,9 +152,9 @@ const StyledMap = ({ children, ...props }) => (
 ## Migration da StyleSheet
 1. `StyleSheet.create({ box: { padding: 16 }})` → `className="p-4"`
 2. `style={[styles.box, { marginTop: 8 }]}` → `className="p-4 mt-2"`
-3. Temi: sposta colori in `global.css` `@theme`, usa `className="bg-primary text-white"`
+3. Temi: definisci scale in `tailwind.config.js` (non `@theme` in `global.css`), usa `className="bg-primary-500 text-white"`
 
 ## References
 - `references/tokens-and-dark-mode.md` — design token, CSS variables, dark mode, **pattern corretti per style prop**
 - NativeWind v4 docs: https://www.nativewind.dev/
-- Tailwind v4: https://tailwindcss.com/docs
+- Tailwind v3: https://v3.tailwindcss.com/

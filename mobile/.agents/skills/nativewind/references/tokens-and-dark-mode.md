@@ -1,187 +1,57 @@
 # NativeWind — Design Tokens & Dark Mode Reference
 
-## global.css completo (M0)
-
-```css
-@import "tailwindcss";
-
-@theme {
-  /* Colori: natura, amicizia, calore */
-  --color-primary-50: #F1F8E9;
-  --color-primary-100: #E3F2D0;
-  --color-primary-200: #C7E6A1;
-  --color-primary-300: #AAD66E;
-  --color-primary-400: #8FC442;
-  --color-primary-500: #7CB330;
-  --color-primary-600: #659728;
-  --color-primary-700: #4F7420;
-  --color-primary-800: #405D1D;
-  --color-primary-900: #354C1B;
-  --color-primary-950: #1A260E;
-
-  --color-secondary-50: #FFF8E1;
-  --color-secondary-100: #FFF0C1;
-  --color-secondary-200: #FFE582;
-  --color-secondary-300: #FFDA44;
-  --color-secondary-400: #FFD21A;
-  --color-secondary-500: #FFC107;
-  --color-secondary-600: #D4A006;
-  --color-secondary-700: #A87D05;
-  --color-secondary-800: #866205;
-  --color-secondary-900: #6D5005;
-  --color-secondary-950: #3F2602;
-
-  --color-neutral-50: #FAFAFA;
-  --color-neutral-100: #F5F5F5;
-  --color-neutral-200: #E5E5E5;
-  --color-neutral-300: #D4D4D4;
-  --color-neutral-400: #A3A3A3;
-  --color-neutral-500: #737373;
-  --color-neutral-600: #525252;
-  --color-neutral-700: #404040;
-  --color-neutral-800: #262626;
-  --color-neutral-900: #171717;
-  --color-neutral-950: #0A0A0A;
-
-  --color-surface-light: #FFFFFF;
-  --color-surface-dark: #1A1A1A;
-  --color-background-light: #F9FAF7;
-  --color-background-dark: #121212;
-
-  --color-error: #D32F2F;
-  --color-error-light: #FDEDEC;
-  --color-success: #388E3C;
-  --color-success-light: #E8F5E9;
-
-  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
-  --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.12);
-  --shadow-fab: 0 4px 12px rgba(0,0,0,0.15);
-
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 24px;
-  --radius-full: 9999px;
-}
-
-/* Semantic aliases */
-@theme {
-  --color-background: var(--color-background-light);
-  --color-surface: var(--color-surface-light);
-  --color-text-primary: #171717;
-  --color-text-secondary: #525252;
-  --color-text-muted: #737373;
-  --color-border: #E5E5E5;
-  --color-primary: var(--color-primary-500);
-  --color-primary-hover: var(--color-primary-600);
-  --color-primary-light: var(--color-primary-100);
-  --color-secondary: var(--color-secondary-500);
-  --color-secondary-hover: var(--color-secondary-600);
-  --color-secondary-light: var(--color-secondary-100);
-  --color-error: var(--color-error);
-  --color-error-light: var(--color-error-light);
-  --color-success: var(--color-success);
-  --color-success-light: var(--color-success-light);
-}
-
-/* Dark mode automatico */
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --color-background: var(--color-background-dark);
-    --color-surface: var(--color-surface-dark);
-    --color-text-primary: #FAFAFA;
-    --color-text-secondary: #D4D4D4;
-    --color-text-muted: #A3A3A3;
-    --color-border: #333333;
-    --color-primary: var(--color-primary-300);
-    --color-primary-hover: var(--color-primary-200);
-    --color-primary-light: #2D3A1A;
-    --color-secondary: var(--color-secondary-300);
-    --color-secondary-hover: var(--color-secondary-200);
-    --color-secondary-light: #3D3400;
-    --color-error: #EF5350;
-    --color-error-light: #3D1A1A;
-    --color-success: #66BB6A;
-    --color-success-light: #1B3D1B;
-
-    --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
-    --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.4);
-    --shadow-fab: 0 4px 12px rgba(0,0,0,0.4);
-  }
-}
-
-/* Forzatura manuale light mode */
-.light {
-  --color-background: var(--color-background-light);
-  --color-surface: var(--color-surface-light);
-  --color-text-primary: #171717;
-  --color-text-secondary: #525252;
-  --color-text-muted: #737373;
-  --color-border: #E5E5E5;
-  --color-primary: var(--color-primary-500);
-  --color-primary-hover: var(--color-primary-600);
-  --color-primary-light: var(--color-primary-100);
-  --color-secondary: var(--color-secondary-500);
-  --color-secondary-hover: var(--color-secondary-600);
-  --color-secondary-light: var(--color-secondary-100);
-  --color-error: var(--color-error);
-  --color-error-light: var(--color-error-light);
-  --color-success: var(--color-success);
-  --color-success-light: var(--color-success-light);
-
-  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
-  --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.12);
-  --shadow-fab: 0 4px 12px rgba(0,0,0,0.15);
-}
-```
+Fonte di verità per i design token: **`mobile/tailwind.config.js`** (NativeWind v4 usa Tailwind v3 sotto il cofano; il blocco `@theme` in `global.css` è una feature Tailwind v4 e non genera utility).
 
 ---
 
-## Dark Mode
+## Token disponibili (da `tailwind.config.js`)
 
-### Automatico (default)
-```tsx
-<View className="bg-background text-text-primary">
-  <Text>Bianco in light, nero in dark</Text>
-</View>
-```
+### Scale numeriche (50–950)
 
-### Toggle manuale
-```tsx
-import { useColorScheme } from '@/hooks/use-color-scheme';
+| Token | Scale | Note |
+|---|---|---|
+| `primary` | 50–950 | Verde bosco. `primary-500` = `#7CB330` |
+| `secondary` | 50–950 | Ambra calda. `secondary-500` = `#FFC107` |
+| `neutral` | 50–950 | Grigio neutro. `neutral-200` = `#E5E5E5` |
+| `success` | 50–950 | Verde successo. `success-50` = `#E8F5E9`, `success-600` = `#388E3C` |
+| `error` | 50–950 | Rosso errore. `error-50` = `#FDEDEC`, `error-600` = `#D32F2F` |
+| `tertiary` | 50–950 | Viola (metriche alternative). `tertiary-400` = `#6C63FF` |
+| `coral` | 50–950 | Corallo. `coral-400` = `#FF6B6B` |
 
-export function ThemeToggle() {
-  const colorScheme = useColorScheme();
-  const toggle = () => {
-    const newScheme = colorScheme === 'light' ? 'dark' : 'light';
-    document.documentElement.classList.remove(colorScheme);
-    document.documentElement.classList.add(newScheme);
-  };
-  return (
-    <Pressable onPress={toggle} className="p-2">
-      <Text>{colorScheme === 'light' ? '🌙' : '☀️'}</Text>
-    </Pressable>
-  );
-}
-```
+### Keys light/dark (per `surface` e `background`)
 
-### Forzare light/dark su subtree
-```tsx
-<View className="light bg-surface">
-  <Text className="text-text-primary">Sempre light</Text>
-</View>
+| Token | `light` | `dark` |
+|---|---|---|
+| `surface` | `#FFFFFF` | `#1A1A1A` |
+| `background` | `#F9FAF7` | `#121212` |
 
-<View className="dark bg-surface">
-  <Text className="text-text-primary">Sempre dark</Text>
-</View>
-```
+## Mapping semantici (classi bare → classi scale)
+
+| Classe da sostituire | Nuova classe | Valore |
+|---|---|---|
+| `bg-surface` | `bg-surface-light` | `#FFFFFF` |
+| `bg-background` | `bg-background-light` | `#F9FAF7` |
+| `bg-success-light` | `bg-success-50` | `#E8F5E9` |
+| `bg-error-light` | `bg-error-50` | `#FDEDEC` |
+| `text-success` | `text-success-600` | `#388E3C` |
+| `text-error` | `text-error-600` | `#D32F2F` |
+| `text-[#6C63FF]` | `text-tertiary-400` | `#6C63FF` |
+| `bg-[#6C63FF]/10` | `bg-tertiary-400/10` | `#6C63FF` a 10% |
+| `text-[#FF6B6B]` | `text-coral-400` | `#FF6B6B` |
+| `bg-[#FF6B6B]/10` | `bg-coral-400/10` | `#FF6B6B` a 10% |
+| `text-text-primary` | `text-neutral-900` | `#171717` |
+| `text-text-secondary` | `text-neutral-600` | `#525252` |
+| `text-text-muted` | `text-neutral-500` | `#737373` |
+| `border-border` | `border-neutral-200` | `#E5E5E5` |
+
+**Regola:** mai classi bare (senza shade) e mai colori arbitrari (`[#...]`) quando una scala esiste.
 
 ---
 
-## ⚠️ REGOLE PER `style` PROP — LEGGI PRIMA DI USARE `var()`
+## ⚠️ REGOLE PER `style` PROP — LEGGERE PRIMA DI USARE `var()`
 
 ### ❌ SBAGLIATO — NON FUNZIONA
+
 ```tsx
 <View style={{ backgroundColor: 'var(--color-primary)' }} />
 <Text style={{ color: 'var(--color-text-primary)' }} />
@@ -191,30 +61,33 @@ export function ThemeToggle() {
 **Motivo:** NativeWind trasforma `className` in oggetti stile **al build time** (plugin Babel). Le `var()` dentro `style` prop passano come stringhe letterali a React Native → non risolte.
 
 ### ✅ CORRETTO — USA `className`
+
 ```tsx
-<View className="bg-primary" />
-<Text className="text-text-primary" />
-<View className="bg-surface rounded-xl shadow-card p-4" />
+<View className="bg-primary-500" />
+<Text className="text-neutral-900">...</Text>
+<View className="bg-surface-light rounded-xl shadow-card p-4" />
 ```
 
-### ✅ WORKAROUND se `style` PROP È OBBLIGATORIO
-(es. animazioni Reanimated, layout calcolato, librerie terze)
+---
+
+## Workaround se `style` prop È OBBLIGATORIO
+
+### Opzione A: Palette JS sincronizzata con token (supporta dark mode)
 
 ```tsx
-// Opzione A: Palette JS sincronizzata con token
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 const PALETTE = {
   light: {
     primary: '#7CB330',
-    background: '#F9FAF7',
     surface: '#FFFFFF',
+    background: '#F9FAF7',
     textPrimary: '#171717',
   },
   dark: {
     primary: '#AAD66E',
-    background: '#121212',
     surface: '#1A1A1A',
+    background: '#121212',
     textPrimary: '#FAFAFA',
   },
 };
@@ -222,29 +95,23 @@ const PALETTE = {
 export function AnimatedBox() {
   const scheme = useColorScheme();
   const colors = PALETTE[scheme];
-  
-  return (
-    <Animated.View style={{ backgroundColor: colors.primary }}>
-      {/* ... */}
-    </Animated.View>
-  );
+  return <Animated.View style={{ backgroundColor: colors.primary }} />;
 }
 ```
 
+### Opzione B: StyleSheet + valori statici (no CSS variables)
+
 ```tsx
-// Opzione B: StyleSheet + valori statici (no CSS variables)
 const styles = StyleSheet.create({
-  box: {
-    backgroundColor: '#7CB330', // valore hardcoded, non var()
-    borderRadius: 12,
-  },
+  box: { backgroundColor: '#7CB330' }, // valore hardcoded, non var()
 });
 
 <View style={styles.box} />
 ```
 
+### Opzione C: Mappa token → valore (per dynamic theme switching)
+
 ```tsx
-// Opzione C: Mappa token → valore (per dynamic theme switching)
 const TOKEN_VALUES = {
   primary: { light: '#7CB330', dark: '#AAD66E' },
   surface: { light: '#FFFFFF', dark: '#1A1A1A' },
@@ -256,6 +123,12 @@ function getColor(token: keyof typeof TOKEN_VALUES, scheme: 'light' | 'dark') {
 
 <View style={{ backgroundColor: getColor('primary', scheme) }} />
 ```
+
+---
+
+## Dark Mode
+
+Stato attuale (v0.7.x): `global.css` definisce le variabili CSS via `@media (prefers-color-scheme: dark)` e classe `.light`. Le utility className (es. `bg-surface-light`, `text-success-600`) usano valori statici (light theme). **Il dark mode non si applica ai punti con valori hardcoded**; per il dark mode completo servirà un TOKEN_MAP dinamico (opzione A/C sopra) o `dark:` variant in className (config `darkMode: 'class'` nel `tailwind.config.js`).
 
 ---
 
@@ -278,5 +151,7 @@ function getColor(token: keyof typeof TOKEN_VALUES, scheme: 'light' | 'dark') {
 - [ ] Nessun `var(--color-...)` in `style={{...}}` o `StyleSheet.create`
 - [ ] Colori dinamici gestiti via palette JS o className
 - [ ] `className` usato per tutti i colori Tailwind
+- [ ] Nessuna classe bare senza shade (`bg-primary`, `text-success`, `bg-surface`, ecc.)
+- [ ] Nessun colore arbitrario (`text-[#6C63FF]`) — usare token (`text-tertiary-400`)
 - [ ] Dark mode testato (toggle manuale + system)
 - [ ] `nativewind/babel` + `withNativeWind` in config

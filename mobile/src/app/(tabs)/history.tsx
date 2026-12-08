@@ -27,10 +27,10 @@ export default function HistoryScreen() {
   const sections = Object.entries(groupedHistory);
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-background-light">
       <View className="px-4 py-4 flex-row items-center justify-between">
-        <Text className="text-display-md text-text-primary font-bold">Storico</Text>
-        <Text className="text-body-md text-text-muted">{MOCK_HISTORY.length} passeggiate</Text>
+        <Text className="text-display-md text-neutral-900 font-bold">Storico</Text>
+        <Text className="text-body-md text-neutral-500">{MOCK_HISTORY.length} passeggiate</Text>
       </View>
 
       <FlatList
@@ -38,7 +38,7 @@ export default function HistoryScreen() {
         keyExtractor={([date]) => date}
         renderItem={({ item: [date, walks] }) => (
           <View className="px-4 pb-4">
-            <Text className="text-heading-sm text-text-secondary mb-3 capitalize">{date}</Text>
+            <Text className="text-heading-sm text-neutral-600 mb-3 capitalize">{date}</Text>
             <FlatList
               data={walks}
               keyExtractor={(walk) => walk.id}
@@ -55,11 +55,11 @@ export default function HistoryScreen() {
         contentContainerStyle={styles.listContent}
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center py-12">
-            <View className="w-20 h-20 rounded-full bg-primary-light items-center justify-center mb-4">
+            <View className="w-20 h-20 rounded-full bg-primary-50 items-center justify-center mb-4">
               <Ionicons name="list-outline" size={32} color="#7CB330" />
             </View>
-            <Text className="text-heading-md text-text-primary mb-2">Nessuna passeggiata</Text>
-            <Text className="text-body-md text-text-muted text-center px-6">
+            <Text className="text-heading-md text-neutral-900 mb-2">Nessuna passeggiata</Text>
+            <Text className="text-body-md text-neutral-500 text-center px-6">
               Inizia la tua prima passeggiata per vedere qui lo storico.
             </Text>
           </View>

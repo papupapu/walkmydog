@@ -37,35 +37,35 @@ export function WalkMetrics({ distance, duration, pace }: WalkMetricsProps) {
       label: 'Distanza',
       value: distance > 0 ? `${distance.toFixed(2)} km` : '--.-- km',
       icon: 'navigate',
-      colorClass: 'text-primary',
-      bgClass: 'bg-primary/10',
+      colorClass: 'text-primary-500',
+      bgClass: 'bg-primary-500/10',
     },
     {
       label: 'Durata',
       value: duration > 0 ? formatDuration(duration) : '00:00',
       icon: 'time',
-      colorClass: 'text-secondary',
-      bgClass: 'bg-secondary/10',
+      colorClass: 'text-secondary-500',
+      bgClass: 'bg-secondary-500/10',
     },
     {
       label: 'Andatura',
       value: pace > 0 ? formatPace(pace) : '--\'--"/km',
       icon: 'speedometer',
-      colorClass: 'text-[#6C63FF]',
-      bgClass: 'bg-[#6C63FF]/10',
+      colorClass: 'text-tertiary-400',
+      bgClass: 'bg-tertiary-400/10',
     },
   ];
 
   return (
-    <View className="bg-surface mx-4 -mt-6 rounded-2xl p-5 shadow-card-hover z-10">
+    <View className="bg-surface-light mx-4 -mt-6 rounded-2xl p-5 shadow-card-hover z-10">
       <View className="flex-row">
         {metrics.map((metric, i) => (
           <View key={i} className="flex-1 items-center" style={{ borderRightWidth: i < 2 ? 1 : 0, borderRightColor: '#E5E5E5' }}>
             <View className={`w-12 h-12 rounded-xl items-center justify-center mb-2 ${metric.bgClass}`}>
               <Ionicons name={metric.icon} size={24} className={metric.colorClass} />
             </View>
-            <Text className="text-display-sm text-text-primary font-bold">{metric.value}</Text>
-            <Text className="text-body-sm text-text-muted mt-1">{metric.label}</Text>
+            <Text className="text-display-sm text-neutral-900 font-bold">{metric.value}</Text>
+            <Text className="text-body-sm text-neutral-500 mt-1">{metric.label}</Text>
           </View>
         ))}
       </View>

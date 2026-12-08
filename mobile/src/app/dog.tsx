@@ -3,21 +3,23 @@ import { useRouter } from 'expo-router';
 import { DogProfileCard } from '@/components/ui/DogProfileCard';
 import { SettingsSection } from '@/components/ui/SettingsSection';
 import { SettingsItem } from '@/components/ui/SettingsItem';
+import { useDog } from '@/features/dog/hooks/useDog';
 
 export default function DogScreen() {
   const router = useRouter();
+  const { data: dog } = useDog('default');
 
   const handleEditProfile = () => {
     router.push('/dog/edit');
   };
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerStyle={styles.container}>
+    <ScrollView className="flex-1 bg-background-light" contentContainerStyle={styles.container}>
       {/* Dog Profile */}
       <DogProfileCard
-        name="Buddy"
-        breed="Golden Retriever"
-        age={3}
+        name={dog?.name ?? 'Buddy'}
+        breed={dog?.breed ?? 'Golden Retriever'}
+        age={dog?.age ?? 3}
         onPress={handleEditProfile}
       />
 

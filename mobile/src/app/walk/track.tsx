@@ -15,7 +15,7 @@ export default function TrackWalkScreen() {
   };
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-background-light">
       <WalkMapPlaceholder />
 
       <WalkMetrics

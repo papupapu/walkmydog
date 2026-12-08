@@ -10,7 +10,7 @@ export function AddScheduleButton({ onPress, size = 'small' }: AddScheduleButton
   if (size === 'large') {
     return (
       <TouchableOpacity
-        className="w-full h-14 rounded-xl bg-primary items-center justify-center shadow-fab"
+        className="w-full h-14 rounded-xl bg-primary-500 items-center justify-center shadow-fab"
         onPress={onPress}
         activeOpacity={0.9}
       >
@@ -24,7 +24,7 @@ export function AddScheduleButton({ onPress, size = 'small' }: AddScheduleButton
 
   return (
     <TouchableOpacity
-      className="w-10 h-10 rounded-xl bg-primary-light items-center justify-center"
+      className="w-10 h-10 rounded-xl bg-primary-50 items-center justify-center"
       onPress={onPress}
       activeOpacity={0.8}
     >

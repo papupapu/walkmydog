@@ -19,10 +19,10 @@ export default function StatsScreen() {
   ];
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerStyle={styles.container}>
+    <ScrollView className="flex-1 bg-background-light" contentContainerStyle={styles.container}>
       <View className="px-4 py-4 flex-row items-center justify-between">
-        <Text className="text-display-md text-text-primary font-bold">Statistiche</Text>
-        <Ionicons name="filter-outline" size={24} className="text-text-secondary" />
+        <Text className="text-display-md text-neutral-900 font-bold">Statistiche</Text>
+        <Ionicons name="filter-outline" size={24} className="text-neutral-600" />
       </View>
 
       <PeriodSelector />
@@ -35,16 +35,16 @@ export default function StatsScreen() {
             value="12"
             change="+2"
             icon="paw"
-            colorClass="text-primary"
-            bgClass="bg-primary/10"
+            colorClass="text-primary-500"
+            bgClass="bg-primary-500/10"
           />
           <StatCard
             label="Km totali"
             value="34.2"
             change="+5.1"
             icon="navigate"
-            colorClass="text-secondary"
-            bgClass="bg-secondary/10"
+            colorClass="text-secondary-500"
+            bgClass="bg-secondary-500/10"
           />
         </View>
         <View className="flex-row gap-4">
@@ -53,16 +53,16 @@ export default function StatsScreen() {
             value="7h 30m"
             change="+1h 15m"
             icon="time"
-            colorClass="text-[#6C63FF]"
-            bgClass="bg-[#6C63FF]/10"
+            colorClass="text-tertiary-400"
+            bgClass="bg-tertiary-400/10"
           />
           <StatCard
             label="Media/uscita"
             value="2.85 km"
             change="+0.15"
             icon="speedometer"
-            colorClass="text-[#FF6B6B]"
-            bgClass="bg-[#FF6B6B]/10"
+            colorClass="text-coral-400"
+            bgClass="bg-coral-400/10"
           />
         </View>
       </View>
@@ -72,18 +72,18 @@ export default function StatsScreen() {
 
       {/* Additional Stats */}
       <View className="px-4 gap-4">
-        <Text className="text-heading-md text-text-primary">Dettagli</Text>
-        <View className="bg-surface rounded-2xl p-4 shadow-card">
+        <Text className="text-heading-md text-neutral-900">Dettagli</Text>
+        <View className="bg-surface-light rounded-2xl p-4 shadow-card">
           <View className="gap-3">
             {detailStats.map((stat, i) => (
               <View key={i} className="flex-row items-center justify-between py-2" style={{ borderBottomWidth: i < 3 ? 1 : 0, borderBottomColor: '#E5E5E5' }}>
                 <View className="flex-row items-center gap-3">
-                  <View className="w-8 h-8 rounded-lg bg-primary-light items-center justify-center">
-                    <Ionicons name={stat.icon} size={18} className="text-primary" />
+                  <View className="w-8 h-8 rounded-lg bg-primary-50 items-center justify-center">
+                    <Ionicons name={stat.icon} size={18} className="text-primary-500" />
                   </View>
-                  <Text className="text-body-md text-text-secondary">{stat.label}</Text>
+                  <Text className="text-body-md text-neutral-600">{stat.label}</Text>
                 </View>
-                <Text className="text-body-md text-text-primary font-medium">{stat.value}</Text>
+                <Text className="text-body-md text-neutral-900 font-medium">{stat.value}</Text>
               </View>
             ))}
           </View>

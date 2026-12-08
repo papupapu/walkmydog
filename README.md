@@ -58,7 +58,7 @@ walkmydog/
     │   │   ├── (tabs)/schedule.tsx   # Programma
     │   │   ├── (tabs)/history.tsx    # Storico
     │   │   ├── (tabs)/stats.tsx      # Statistiche
-    │   │   ├── (tabs)/dog.tsx        # Profilo cane
+    │   │   ├── dog.tsx               # Profilo cane (route /dog)
     │   │   └── walk/track.tsx        # Tracking attivo
     │   ├── components/
     │   │   ├── providers.tsx         # QueryClient + persistence

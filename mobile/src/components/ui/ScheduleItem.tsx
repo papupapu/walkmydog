@@ -15,23 +15,23 @@ interface ScheduleItemProps {
 
 export function ScheduleItem({ item, onPress, onToggle }: ScheduleItemProps) {
   return (
-    <TouchableOpacity className="bg-surface rounded-2xl p-4 shadow-card" onPress={onPress} activeOpacity={0.8}>
+    <TouchableOpacity className="bg-surface-light rounded-2xl p-4 shadow-card" onPress={onPress} activeOpacity={0.8}>
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-4 flex-1">
-          <View className="w-12 h-12 bg-primary-light rounded-xl items-center justify-center">
+          <View className="w-12 h-12 bg-primary-50 rounded-xl items-center justify-center">
             <Ionicons name="alarm" size={24} color="#7CB330" />
           </View>
           <View>
-            <Text className="text-heading-md text-text-primary">{item.label}</Text>
-            <Text className="text-display-md text-text-primary font-bold mt-1">{item.time}</Text>
+            <Text className="text-heading-md text-neutral-900">{item.label}</Text>
+            <Text className="text-display-md text-neutral-900 font-bold mt-1">{item.time}</Text>
             <View className="flex-row gap-1 mt-2">
               {DAYS.map((day) => (
                 <View
                   key={day.short}
                   className={`w-7 h-7 rounded-lg items-center justify-center text-label-sm ${
                     item.days.includes(day.short)
-                      ? 'bg-primary text-white'
-                      : 'bg-neutral-100 text-text-muted'
+                      ? 'bg-primary-500 text-white'
+                      : 'bg-neutral-100 text-neutral-500'
                   }`}
                 >
                   <Text>{day.short}</Text>

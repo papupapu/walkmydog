@@ -22,9 +22,9 @@ export default function ScheduleScreen() {
   };
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-background-light">
       <View className="px-4 py-4 flex-row items-center justify-between">
-        <Text className="text-display-md text-text-primary font-bold">Programma</Text>
+        <Text className="text-display-md text-neutral-900 font-bold">Programma</Text>
         <AddScheduleButton onPress={handleAddSchedule} />
       </View>
 
@@ -42,11 +42,11 @@ export default function ScheduleScreen() {
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center py-12">
-            <View className="w-20 h-20 rounded-full bg-primary-light items-center justify-center mb-4">
+            <View className="w-20 h-20 rounded-full bg-primary-50 items-center justify-center mb-4">
               <Ionicons name="time-outline" size={32} color="#7CB330" />
             </View>
-            <Text className="text-heading-md text-text-primary mb-2">Nessun promemoria</Text>
-            <Text className="text-body-md text-text-muted text-center px-6 mb-6">
+            <Text className="text-heading-md text-neutral-900 mb-2">Nessun promemoria</Text>
+            <Text className="text-body-md text-neutral-500 text-center px-6 mb-6">
               Aggiungi il tuo primo orario di passeggiata per ricevere notifiche.
             </Text>
             <AddScheduleButton onPress={handleAddSchedule} />

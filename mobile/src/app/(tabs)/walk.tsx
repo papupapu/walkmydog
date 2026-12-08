@@ -8,7 +8,7 @@ export default function WalkScreen() {
   const router = useRouter();
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-background-light">
       {/* Map placeholder */}
       <WalkMapPlaceholder />
 

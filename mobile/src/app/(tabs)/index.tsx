@@ -8,12 +8,14 @@ import { LastActivityCard } from '@/components/ui/LastActivityCard';
 import { StartWalkButton } from '@/components/tracking/StartWalkButton';
 import { useDog } from '@/features/dog/hooks/useDog';
 import { useTotalStats, useLastWalk } from '@/features/walks/hooks/useWalks';
+import { useNextWalk } from '@/features/schedule/hooks/useNextWalk';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { data: dog } = useDog('default');
   const { data: totalStats } = useTotalStats();
   const { data: lastWalk } = useLastWalk();
+  const nextWalk = useNextWalk();
 
   const handleStartWalk = () => {
     router.push('/walk/track');
@@ -23,21 +25,24 @@ export default function HomeScreen() {
     router.push('/schedule');
   };
 
+  const handleOpenDogScreen = () => {
+    router.push('/dog');
+  };
+
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerStyle={styles.container}>
+    <ScrollView className="flex-1 bg-background-light" contentContainerStyle={styles.container}>
       {/* Dog Profile */}
       <DogProfileCard
         name={dog?.name ?? 'Buddy'}
         breed={dog?.breed ?? 'Golden Retriever'}
         age={dog?.age ?? 3}
+        onPress={handleOpenDogScreen}
       />
 
       {/* Next Walk */}
-      <NextWalkCard
-        time="07:30"
-        days={['Lun', 'Mar', 'Mer', 'Gio', 'Ven']}
-        onPress={handleViewSchedule}
-      />
+      {nextWalk ? (
+        <NextWalkCard time={nextWalk.time} days={nextWalk.days} onPress={handleViewSchedule} />
+      ) : null}
 
       {/* Start Walk Button - Primary CTA */}
       <StartWalkButton onPress={handleStartWalk} />
