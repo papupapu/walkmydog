@@ -1,8 +1,8 @@
 # WalkMyDog — Diario di sviluppo
 
-**Versione documento:** 0.11.0
+**Versione documento:** 0.12.0
 **Ultimo aggiornamento:** 8 dicembre 2026
-**Stato progetto:** M0 Scaffolding completato, M0.6 test/fix completati, verifica on-device (Expo Go) completata, setup NativeWind completato (plugin babel nativewind/babel + import global.css). Micro-task M1 eseguiti (DogScreen dati reali, route `/dog/edit`, NextWalkCard da reminders). NativeWind/Tailwind: scale mancanti aggiunte (success, error, tertiary, coral), classi bare e arbitrari sostituite, regole d'uso fissate nelle skill. Prossimi passi: M1.4 (image picker, richiede dev build), M2 Tracking GPS foreground. Regole operative di sviluppo formalizzate (§10 Vertical Slicing, §11 Agent Loop Guard).
+**Stato progetto:** M0 Scaffolding completato, M0.6 test/fix completati, verifica on-device (Expo Go) completata, setup NativeWind completato (plugin babel nativewind/babel + import global.css). Micro-task M1 eseguiti (DogScreen dati reali, route `/dog/edit`, NextWalkCard da reminders). NativeWind/Tailwind: scale mancanti aggiunte (success, error, tertiary, coral), classi bare e arbitrari sostituite, regole d'uso fissate nelle skill. Prossimi passi: M1.4 (image picker, richiede dev build con `npx expo run:ios --device`), M2 Tracking GPS foreground. Regole operative di sviluppo formalizzate (§10 Vertical Slicing, §11 Agent Loop Guard).
 
 ## 1. Panoramica
 
@@ -646,3 +646,25 @@ npx expo run:ios   # o :android
 **Roadmap aggiornata:** invariata; M1.4 e M2 restano prossimi (con account gratuito si usano `npx expo run:ios --device` per le feature native)
 
 **Rischi aperti:** firma scade in 7 giorni (renovo con `npx expo run:ios --device`); niente TestFlight/APNs con account gratuito
+
+---
+
+### 2026-12-08 — Sessione Pianificazione M1.4 (image picker) (v0.12.0)
+
+**Versione:** 0.12.0
+
+**Attività verificate:**
+- Pianificazione del task M1.4 (image picker per la foto del profilo cane) dopo la creazione della guida di testing con account Apple gratuito
+- Verificato che con account gratuito il dev build è possibile via `npx expo run:ios --device` (firma 7 giorni, rinnovo con lo stesso comando); quindi M1.4 non è più bloccato in modo permanente
+- File previsti per M1.4 (Vertical Slicing, max 5-7): `mobile/src/app/dog/edit.tsx`, nuovo componente per il picker (es. `ImagePickerButton` in `mobile/src/components/ui/`), mock `expo-image-picker` nei test (pattern in `mobile/.agents/skills/testing/references/mocking-native.md`), test associati
+
+**File toccati:**
+- `PROJECT_LOG.md`
+
+**Decisioni architetturali:**
+- M1.4 può procedere una volta disponibile un dev build (`npx expo run:ios --device` o `eas build --profile development`)
+- L'apertura della galleria/fotocamera resta manuale su device; nei test Jest si mocka `expo-image-picker`
+
+**Roadmap aggiornata:** M1.4 spostato in "In coda" (prossimo task operativo, dipende da dev build)
+
+**Rischi aperti:** firma scade in 7 giorni (renovo con `npx expo run:ios --device`); dev build locale richiede Xcode in locale; niente TestFlight/APNs con account gratuito
